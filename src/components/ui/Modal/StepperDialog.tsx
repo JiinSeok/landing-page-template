@@ -4,8 +4,8 @@ import Step1Form from '@/components/ui/Modal/ContactDialog/Step1Form'
 import Step2Form from '@/components/ui/Modal/ContactDialog/Step2Form'
 import Step3Confirmation from '@/components/ui/Modal/ContactDialog/Step3Confirmation'
 import Modal, { ModalProps } from '@/components/ui/Modal/Modal'
-import Stepper from '@/components/ui/Stepper'
-import { useTranslations } from 'next-intl'
+import Stepper from '@/components/ui/StepperKit'
+import koMessages from '@/lib/constants/locales/ko.json'
 import React, { useState } from 'react'
 import { FieldValues } from 'react-hook-form'
 
@@ -20,9 +20,10 @@ import { FieldValues } from 'react-hook-form'
 export default function StepperDialog({
   isOpen,
   onRequestCloseAction,
+  role,
 }: ModalProps) {
-  // 번역 훅 사용
-  const t = useTranslations('StepperDialog')
+  // JSON 직접 접근
+  const stepperDialog = koMessages.StepperDialog
 
   // 폼 데이터 상태 관리
   const [formData, setFormData] = useState<Record<string, any>>({})
@@ -51,30 +52,31 @@ export default function StepperDialog({
       <Modal.Body className={'w-full'}>
         {/* 제목 */}
         <Modal.Title>
-          {t('title') || '문의하기'}
+          {stepperDialog.title || '문의하기'}
           <p className="text-muted-foreground mt-2 text-base font-normal">
-            {t('description') || '아래 양식을 작성하여 문의사항을 보내주세요.'}
+            {stepperDialog.description ||
+              '아래 양식을 작성하여 문의사항을 보내주세요.'}
           </p>
         </Modal.Title>
 
         {/* 단계별 폼 */}
         <Stepper>
           {/* 1단계: 기본 정보 */}
-          <Stepper.Step title={t('step1.title') || '기본 정보'}>
+          <Stepper.Step title={stepperDialog.step1.title || '기본 정보'}>
             <Stepper.Content step={1}>
               <Step1Form formData={formData} onSubmit={handleStepSubmit} />
             </Stepper.Content>
           </Stepper.Step>
 
           {/* 2단계: 문의 내용 */}
-          <Stepper.Step title={t('step2.title') || '문의 내용'}>
+          <Stepper.Step title={stepperDialog.step2.title || '문의 내용'}>
             <Stepper.Content step={0}>
               <Step2Form formData={formData} onSubmit={handleStepSubmit} />
             </Stepper.Content>
           </Stepper.Step>
 
           {/* 3단계: 확인 */}
-          <Stepper.Step title={t('step3.title') || '확인'}>
+          <Stepper.Step title={stepperDialog.step3.title || '확인'}>
             <Stepper.Content step={2}>
               <Step3Confirmation
                 formData={formData}

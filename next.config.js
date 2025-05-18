@@ -1,6 +1,4 @@
 const path = require('path')
-const createNextIntlPlugin = require('next-intl/plugin')
-const withNextIntl = createNextIntlPlugin()
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -12,7 +10,6 @@ const nextConfig = {
       { protocol: 'https', hostname: 'avatars.githubusercontent.com' },
     ],
   },
-  outputFileTracingRoot: path.join(__dirname),
 }
 
-module.exports = withNextIntl(nextConfig)
+module.exports = nextConfig

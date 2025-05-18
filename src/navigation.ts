@@ -1,18 +1,11 @@
 'use client'
 
-import { createNavigation } from 'next-intl/navigation'
-import { defineRouting } from 'next-intl/routing'
+import { usePathname, useRouter } from 'next/navigation'
+import Link from 'next/link'
 
-const routing = defineRouting({
-  locales: ['en', 'ko'],
-  defaultLocale: 'ko',
-  pathnames: {
-    '/': '/',
-    '/register': '/register',
-    '/contact': '/contact',
-    '#': '#',
-  },
-})
+// Simple redirect function to replace next-intl's redirect
+const redirect = (path: string) => {
+  window.location.href = path
+}
 
-export const { Link, redirect, usePathname, useRouter } =
-  createNavigation(routing)
+export { Link, redirect, usePathname, useRouter }

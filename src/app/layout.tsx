@@ -1,11 +1,10 @@
 import '@/app/globals.css'
 import { ClientSideProviders } from '@/components/ClientSideProviders'
 import { Spinner } from '@/components/ui/Spinner'
+import { TextProvider } from '@/lib/contexts/TextContext'
+import { LayoutProps } from '@/lib/types/types'
 import { cn } from '@/lib/utils/classnames'
-import { LayoutProps } from '@/types/types'
 import { Metadata } from 'next'
-import { NextIntlClientProvider } from 'next-intl'
-import { getLocale } from 'next-intl/server'
 import { Suspense } from 'react'
 
 export const metadata: Metadata = {
@@ -13,19 +12,25 @@ export const metadata: Metadata = {
   description:
     'NEXCA is a next-generation AI platform that helps you build, deploy, and manage AI applications.',
   keywords: 'AI, artificial intelligence, machine learning, platform, NEXCA',
+  icons: {
+    icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
+    apple: '/favicon.svg',
+    other: {
+      rel: 'mask-icon',
+      url: '/favicon.svg',
+    },
+  },
 }
 
-export default async function LocaleLayout({ children }: LayoutProps) {
-  const locale = await getLocale()
-  const messages = (await import(`@/constants/locales/${locale}.json`)).default
-
+export default function RootLayout({ children }: LayoutProps) {
   return (
-    <html lang={locale}>
+    <html lang="ko">
       <body className={cn('min-h-screen w-full bg-background')}>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <TextProvider>
           <Suspense fallback={<Spinner />}>{children}</Suspense>
           <ClientSideProviders />
-        </NextIntlClientProvider>
+        </TextProvider>
       </body>
     </html>
   )

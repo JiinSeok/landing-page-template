@@ -2,9 +2,9 @@ const config = {
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     screens: {
-      'mobile': '375px',
-      'tablet': '768px',
-      'desktop': '1440px',
+      sm: '375px',
+      md: '768px',
+      lg: '1440px',
     },
     extend: {
       colors: {

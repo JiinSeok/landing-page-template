@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@/components/ui/Button/Button'
 /**
  * FormModal 컴포넌트
  *
@@ -7,8 +8,7 @@
  * Modal 컴포넌트를 기반으로 하며, Form 컴포넌트를 사용하여 폼 기능을 구현합니다.
  * 이름과 조직 이름을 입력받아 처리합니다.
  */
-import Form from '@/components/Form/Form'
-import { Button } from '@/components/ui/Button'
+import Form from '@/components/ui/Form/Form'
 import Modal, { ModalProps } from '@/components/ui/Modal/Modal'
 import { cn } from '@/lib/utils/classnames'
 import { FieldValues } from 'react-hook-form'
@@ -19,7 +19,6 @@ export default function FormModal({
 }: ModalProps) {
   /**
    * 폼 제출 핸들러
-   *
    * 폼 데이터를 처리하고 모달을 닫습니다.
    * @param data - 폼에서 제출된 필드 값들
    */
@@ -93,7 +92,7 @@ export default function FormModal({
 
         {/* 버튼 영역 */}
         <Modal.Footer>
-          <Form.SubmitButton>등록요청</Form.SubmitButton>
+          <Form.SubmitButton>등록 요청</Form.SubmitButton>
           <Button
             className="py-2 px-4 border border-blue-500 text-blue-500 rounded-md hover:bg-blue-50 transition-colors"
             type="button"

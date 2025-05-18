@@ -1,5 +1,6 @@
 'use client'
 
+import HelpFloatingButton from '@/components/ui/Button/FloatingButton/HelpFloatingButton'
 import { Toaster } from 'sonner'
 
 /**
@@ -11,6 +12,10 @@ export function ClientSideProviders() {
   return (
     <>
       <Toaster richColors position="top-center" />
+      {/* 도움말 플로팅 버튼 */}
+      <nav aria-label="빠른 문의" className="fixed">
+        <HelpFloatingButton />
+      </nav>
     </>
   )
 }

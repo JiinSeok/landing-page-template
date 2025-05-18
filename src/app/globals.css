@@ -119,3 +119,70 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* Phone mockup styling for demo showcase */
+.phone-mockup {
+    position: relative;
+    border-radius: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.phone-mockup::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%;
+    height: 1.5rem;
+    background-color: var(--card);
+    border-bottom-left-radius: 0.75rem;
+    border-bottom-right-radius: 0.75rem;
+    z-index: 10;
+}
+
+.dark .phone-mockup::before {
+    background-color: #1a1a1a;
+}
+
+.phone-mockup::after {
+    content: "";
+    position: absolute;
+    bottom: 0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 0.25rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 0.125rem;
+    z-index: 10;
+}
+
+.dark .phone-mockup::after {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Callout shape styling */
+.callout-shape {
+    position: relative;
+    border-radius: 0.75rem;
+}
+
+.callout-shape::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -10px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 10px solid rgba(255, 255, 255, 0.9);
+    z-index: 1;
+}
+
+.dark .callout-shape::before {
+    border-left-color: rgba(31, 41, 55, 0.9); /* dark:bg-gray-800/90 */
+}

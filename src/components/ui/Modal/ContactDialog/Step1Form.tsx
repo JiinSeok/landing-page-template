@@ -1,5 +1,5 @@
-import Form from '@/components/Form/Form'
-import { useTranslations } from 'next-intl'
+import Form from '@/components/ui/Form/Form'
+import koMessages from '@/lib/constants/locales/ko.json'
 import React from 'react'
 import { FieldValues } from 'react-hook-form'
 
@@ -10,8 +10,8 @@ interface Step1FormProps {
 }
 
 export default function Step1Form({ formData, onSubmit }: Step1FormProps) {
-  // 번역 훅 사용
-  const t = useTranslations('StepperDialog')
+  // JSON 직접 접근
+  const stepperDialog = koMessages.StepperDialog
 
   return (
     <Form formId="contact-step1" onSubmit={onSubmit} defaultValues={formData}>
@@ -19,12 +19,16 @@ export default function Step1Form({ formData, onSubmit }: Step1FormProps) {
         {/* 이름 필드 */}
         <Form.Fieldset>
           <Form.Field>
-            <Form.Legend required>{t('step1.name') || '이름'}</Form.Legend>
+            <Form.Legend required>
+              {stepperDialog.step1.name || '이름'}
+            </Form.Legend>
             <Form.Input
               name="name"
               type="text"
               required
-              placeholder={t('step1.namePlaceholder') || '이름을 입력해 주세요'}
+              placeholder={
+                stepperDialog.step1.namePlaceholder || '이름을 입력해 주세요'
+              }
             />
           </Form.Field>
         </Form.Fieldset>
@@ -32,13 +36,15 @@ export default function Step1Form({ formData, onSubmit }: Step1FormProps) {
         {/* 이메일 필드 */}
         <Form.Fieldset>
           <Form.Field>
-            <Form.Legend required>{t('step1.email') || '이메일'}</Form.Legend>
+            <Form.Legend required>
+              {stepperDialog.step1.email || '이메일'}
+            </Form.Legend>
             <Form.Input
               name="email"
               type="email"
               required
               placeholder={
-                t('step1.emailPlaceholder') || '이메일을 입력해 주세요'
+                stepperDialog.step1.emailPlaceholder || '이메일을 입력해 주세요'
               }
             />
           </Form.Field>
@@ -47,12 +53,14 @@ export default function Step1Form({ formData, onSubmit }: Step1FormProps) {
         {/* 조직명 필드 (선택사항) */}
         <Form.Fieldset>
           <Form.Field>
-            <Form.Legend>{t('step1.organization') || '조직명'}</Form.Legend>
+            <Form.Legend>
+              {stepperDialog.step1.organization || '조직명'}
+            </Form.Legend>
             <Form.Input
               name="organization"
               type="text"
               placeholder={
-                t('step1.organizationPlaceholder') ||
+                stepperDialog.step1.organizationPlaceholder ||
                 '조직명을 입력해 주세요 (선택사항)'
               }
             />
@@ -62,7 +70,7 @@ export default function Step1Form({ formData, onSubmit }: Step1FormProps) {
 
       {/* 다음 버튼 */}
       <div className="mt-8 flex justify-end">
-        <Form.SubmitButton>{t('next') || '다음'}</Form.SubmitButton>
+        <Form.SubmitButton>{stepperDialog.next || '다음'}</Form.SubmitButton>
       </div>
     </Form>
   )

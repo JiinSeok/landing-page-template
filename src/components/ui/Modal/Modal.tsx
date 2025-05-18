@@ -9,11 +9,11 @@
  * 컴포넌트 기반 구조를 제공하여 Modal.Title, Modal.Body, Modal.Footer 등의
  * 하위 컴포넌트를 통해 일관된 UI를 구성할 수 있습니다.
  */
-import { useModal } from '@/hooks/useModal'
+import { useModal } from '@/lib/hooks/useModal'
+import { ComponentProps } from '@/lib/types/types'
 import { cn } from '@/lib/utils/classnames'
-import { ComponentProps } from '@/types/types'
 import { X } from 'lucide-react'
-import { ReactNode } from 'react'
+import { JSX, ReactNode } from 'react'
 import ReactModal from 'react-modal'
 
 export interface ModalProps {
@@ -22,6 +22,7 @@ export interface ModalProps {
   onRequestCloseAction: () => void
   children?: ReactNode
   className?: string
+  role?: string
 }
 
 export default function Modal({
@@ -30,9 +31,10 @@ export default function Modal({
   onRequestCloseAction,
   children,
   className,
-}: ModalProps) {
+  role,
+}: ModalProps): JSX.Element {
   // useModal 훅에서 closeModal 함수를 가져와 기본 닫기 동작으로 사용
-  const { closeModal } = useModal()
+  const { closeModal }: { closeModal: () => void } = useModal()
 
   const modalContentClass = cn(
     'relative bg-white rounded-lg shadow-2xl p-10 w-lg max-w-lg mx-auto',
@@ -46,6 +48,7 @@ export default function Modal({
       onAfterOpen={onAfterOpen}
       onRequestClose={onRequestCloseAction || closeModal}
       ariaHideApp={false}
+      role={role}
       // 모달 오버레이 스타일 - 반투명 검은 배경
       overlayClassName="fixed inset-0 flex items-center justify-center z-50 "
       // 모달 컨텐츠 스타일 - 흰색 둥근 컨테이너, 너비 자동 조정
