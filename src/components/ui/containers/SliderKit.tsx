@@ -306,6 +306,10 @@ function Image({ src, alt, className, sizes = '100vw' }: ImageProps) {
   // 확장자를 제외한 기본 경로
   const basePath = src.substring(0, src.lastIndexOf('.'))
 
+  // 이미지 비율 유지를 위한 기본 너비와 높이 (9:16 비율)
+  const width = 900
+  const height = 1600
+
   return (
     <picture>
       {/* WebP 포맷 지원 */}
@@ -320,10 +324,12 @@ function Image({ src, alt, className, sizes = '100vw' }: ImageProps) {
         sizes={sizes}
         type={`image/${extension === 'jpg' ? 'jpeg' : extension}`}
       />
-      {/* 대체 이미지 */}
+      {/* 대체 이미지 - 명시적 width와 height 속성 추가 */}
       <img
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         className={cn('w-full h-full object-cover', className)}
         loading="lazy"
         decoding="async"
@@ -342,6 +348,10 @@ interface VideoProps {
 }
 
 function Video({ src, className, title, ariaLabel, poster }: VideoProps) {
+  // 비디오 비율 유지를 위한 기본 너비와 높이 (9:16 비율)
+  const width = 900
+  const height = 1600
+
   return (
     <div className="video-container relative w-full h-full">
       <video
@@ -351,6 +361,8 @@ function Video({ src, className, title, ariaLabel, poster }: VideoProps) {
         muted
         playsInline
         preload="metadata"
+        width={width}
+        height={height}
         className={cn('w-full h-full object-cover', className)}
         title={title || '데모 영상'}
         aria-label={ariaLabel || '제품 데모 영상'}
@@ -495,10 +507,38 @@ function NavigationButtons({
   )
 }
 
+// SliderItemSkeleton 컴포넌트
+interface SliderItemSkeletonProps {
+  className?: string
+}
+
+function SliderItemSkeleton({ className }: SliderItemSkeletonProps) {
+  return (
+    <article
+      className={cn(
+        'flex-shrink-0 w-[70%] sm:w-[60%] md:w-[45%] lg:w-[35%] px-4 snap-center',
+        'transition-all duration-300',
+        className,
+      )}
+    >
+      <div
+        className={cn(
+          'relative aspect-[9/16] bg-secondary/70 animate-pulse rounded-2xl overflow-hidden shadow-xl',
+          'border border-gray-100 dark:border-gray-800',
+          'phone-mockup', // Custom class for phone-like appearance
+        )}
+        role="figure"
+        aria-label="로딩 중"
+      />
+    </article>
+  )
+}
+
 // 하위 컴포넌트 연결
 DemoShowcase.Header = Header
 DemoShowcase.Slider = SliderKit
 DemoShowcase.SliderItem = SliderItem
+DemoShowcase.SliderItemSkeleton = SliderItemSkeleton
 DemoShowcase.Image = Image
 DemoShowcase.Video = Video
 DemoShowcase.Indicators = Indicators

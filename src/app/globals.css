@@ -136,7 +136,7 @@
     transform: translateX(-50%);
     width: 30%; /* Dynamic Island is narrower */
     height: 0.85rem; /* Dynamic Island is shorter */
-    background-color: #000; /* Always black regardless of theme */
+    /*background-color: #000; !* Always black regardless of theme *!*/
     border-radius: 1rem; /* Pill shape for Dynamic Island */
     z-index: 10;
 }
@@ -149,14 +149,14 @@
     transform: translateX(-50%);
     width: 34%;
     height: 0.2rem;
-    background-color: #000000;
+    /*background-color: #000000;*/
     opacity: 0.3;
     border-radius: 0.1rem;
     z-index: 10;
 }
 
 .dark .phone-mockup::after {
-    background-color: #ffffff;
+    /*background-color: #ffffff;*/
     opacity: 0.3;
 }
 
