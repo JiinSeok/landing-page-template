@@ -1,6 +1,6 @@
 'use client'
 
-import { ContainerKit } from '@/components/ui/ContainerKit'
+import { Container } from '@/components/ui/containers/ContainerKit'
 /**
  * 기능 섹션 컴포넌트
  *
@@ -49,8 +49,8 @@ export default function FeaturesSection() {
 
   return (
     <>
-      <ContainerKit.Section aria-labelledby="features-heading">
-        <ContainerKit.SectionHeader
+      <Container.Section aria-labelledby="features-heading">
+        <Container.SectionHeader
           id="features-heading"
           title={koMessages.HomePage.sections.features.title}
           description={koMessages.HomePage.sections.features.description}
@@ -78,7 +78,7 @@ export default function FeaturesSection() {
             </li>
           ))}
         </ul>
-      </ContainerKit.Section>
+      </Container.Section>
     </>
   )
 }

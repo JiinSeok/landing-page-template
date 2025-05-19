@@ -7,7 +7,18 @@ import { cn } from '@/lib/utils/classnames'
  * 콘텐츠 영역의 좌우 마진을 통일하기 위한 컴포넌트입니다.
  */
 
-export function ContainerKit({ children, className, id }: ComponentProps) {
+export function Container({ children, className, id }: ComponentProps) {
+  return (
+    <section
+      id={id}
+      className={cn('w-full mx-auto px-6 py-20 md:px-8 lg:px-12', className)}
+    >
+      {children}
+    </section>
+  )
+}
+
+export function Section({ children, className, id }: ComponentProps) {
   return (
     <section
       id={id}
@@ -36,5 +47,5 @@ function SectionHeader({ id, title, description }: HeaderProps) {
   )
 }
 
-ContainerKit.Section = ContainerKit
-ContainerKit.SectionHeader = SectionHeader
+Container.Section = Section
+Container.SectionHeader = SectionHeader

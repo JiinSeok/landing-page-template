@@ -1,4 +1,4 @@
-import Form from '@/components/ui/Form/Form'
+import Form from '@/components/ui/input/Form'
 import koMessages from '@/lib/constants/locales/ko.json'
 import React from 'react'
 import { FieldValues } from 'react-hook-form'

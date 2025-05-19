@@ -7,7 +7,7 @@
  * 제목, 설명, 그리고 행동 버튼을 포함합니다.
  */
 import { Button } from '@/components/ui/Button/Button'
-import { ContainerKit } from '@/components/ui/ContainerKit'
+import { Container } from '@/components/ui/containers/ContainerKit'
 import koMessages from '@/lib/constants/locales/ko.json'
 import { useModal } from '@/lib/hooks/useModal'
 import { JSX } from 'react'
@@ -27,11 +27,11 @@ export default function CTASection(): JSX.Element {
   } = useModal()
 
   return (
-    <ContainerKit.Section aria-labelledby="cta-heading">
+    <Container.Section aria-labelledby="cta-heading">
       {/*<div className="max-w-7xl mx-auto px-4 text-center">*/}
       {/* 섹션 헤더 */}
 
-      <ContainerKit.SectionHeader
+      <Container.SectionHeader
         title={koMessages.HomePage.sections.cta.title}
         description={koMessages.HomePage.sections.cta.description}
       />
@@ -57,6 +57,6 @@ export default function CTASection(): JSX.Element {
         </Button>
       </div>
       {/*</div>*/}
-    </ContainerKit.Section>
+    </Container.Section>
   )
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import HelpFloatingButton from '@/components/ui/Button/FloatingButton/HelpFloatingButton'
+import HelpFloatingButton from '@/components/ui/Button/floating/HelpFloatingButton'
 import { Toaster } from 'sonner'
 
 /**

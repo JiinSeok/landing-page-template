@@ -7,11 +7,11 @@
  */
 import Footer from '@/components/layout/Footer'
 import Navigation from '@/components/layout/Navigation'
-import HelpFloatingButton from '@/components/ui/Button/FloatingButton/HelpFloatingButton'
-import { ContainerKit } from '@/components/ui/ContainerKit'
-import StepperDialog from '@/components/ui/Modal/StepperDialog'
+import { Container } from '@/components/ui/containers/ContainerKit'
+import StepperDialog from '@/components/ui/containers/Modal/StepperDialog'
 import { useModal } from '@/lib/hooks/useModal'
 import { JSX } from 'react'
+import HelpFloatingButton from '../../components/ui/Button/floating/HelpFloatingButton'
 
 export default function UserPage(): JSX.Element {
   // 모달 관련 기능을 사용하기 위한 훅
@@ -42,7 +42,7 @@ export default function UserPage(): JSX.Element {
       <main className="w-full" role="main">
         {/* 히어로 섹션 */}
         <section aria-labelledby="user-hero-heading">
-          <ContainerKit.Section>
+          <Container.Section>
             <div className="text-center py-16">
               <h1 id="user-hero-heading" className="text-4xl font-bold mb-6">
                 광고를 보고 리워드를 받아보세요
@@ -55,13 +55,13 @@ export default function UserPage(): JSX.Element {
                 앱 다운로드하기
               </button>
             </div>
-          </ContainerKit.Section>
+          </Container.Section>
         </section>
 
         <article className="max-w-7xl mx-auto">
           {/* 앱 소개 섹션 */}
           <section aria-labelledby="app-intro-heading">
-            <ContainerKit.Section>
+            <Container.Section>
               <div className="py-12">
                 <h2
                   id="app-intro-heading"
@@ -89,12 +89,12 @@ export default function UserPage(): JSX.Element {
                   </div>
                 </div>
               </div>
-            </ContainerKit.Section>
+            </Container.Section>
           </section>
 
           {/* 리워드 섹션 */}
           <section aria-labelledby="rewards-heading">
-            <ContainerKit.Section>
+            <Container.Section>
               <div className="py-12 bg-gray-50 rounded-lg">
                 <h2
                   id="rewards-heading"
@@ -126,12 +126,12 @@ export default function UserPage(): JSX.Element {
                   </div>
                 </div>
               </div>
-            </ContainerKit.Section>
+            </Container.Section>
           </section>
 
           {/* 사용 방법 섹션 */}
           <section aria-labelledby="how-to-use-heading">
-            <ContainerKit.Section>
+            <Container.Section>
               <div className="py-12">
                 <h2
                   id="how-to-use-heading"
@@ -183,12 +183,12 @@ export default function UserPage(): JSX.Element {
                   </div>
                 </div>
               </div>
-            </ContainerKit.Section>
+            </Container.Section>
           </section>
 
           {/* CTA 섹션 */}
           <section aria-labelledby="user-cta-heading">
-            <ContainerKit.Section>
+            <Container.Section>
               <div className="py-12 bg-primary/10 rounded-lg text-center">
                 <h2 id="user-cta-heading" className="text-3xl font-bold mb-4">
                   지금 바로 시작하세요
@@ -201,7 +201,7 @@ export default function UserPage(): JSX.Element {
                   앱 다운로드하기
                 </button>
               </div>
-            </ContainerKit.Section>
+            </Container.Section>
           </section>
         </article>
       </main>

@@ -4,20 +4,20 @@
  * FAQ 섹션 컴포넌트
  * 자주 묻는 질문과 답변을 아코디언 형태로 보여주는 섹션입니다.
  */
-import { Accordion, AccordionItem } from '@/components/ui/Accordion'
-import { ContainerKit } from '@/components/ui/ContainerKit'
+import { Accordion, AccordionItem } from '@/components/ui/containers/Accordion'
+import { Container } from '@/components/ui/containers/ContainerKit'
 import koMessages from '@/lib/constants/locales/ko.json'
 
 export default function FAQSection() {
   const homePage = koMessages.HomePage
 
   return (
-    <ContainerKit.Section
+    <Container.Section
       aria-labelledby="faq-heading"
       id="faq"
       className="bg-secondary/10"
     >
-      <ContainerKit.SectionHeader
+      <Container.SectionHeader
         title={homePage.sections.faq.title}
         description={homePage.sections.faq.description}
       />
@@ -51,6 +51,6 @@ export default function FAQSection() {
           </AccordionItem>
         </Accordion>
       </div>
-    </ContainerKit.Section>
+    </Container.Section>
   )
 }

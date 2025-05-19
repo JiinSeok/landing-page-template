@@ -100,9 +100,7 @@ export default function DemoShowcase({
         sliderRef,
       }}
     >
-      <div className={cn('py-12 md:py-20 overflow-hidden', className)}>
-        {children}
-      </div>
+      <div className={cn('overflow-hidden', className)}>{children}</div>
     </DemoShowcaseContext.Provider>
   )
 }

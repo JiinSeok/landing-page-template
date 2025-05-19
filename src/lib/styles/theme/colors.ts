@@ -1,13 +1,3 @@
-/**
- * Color Palette
- *
- * This file contains the color palette used in the project.
- * The colors are organized by their functional purpose and include both light and dark theme variants.
- *
- * All colors are defined using the OKLCH color space for better color perception and consistency.
- * Do not add new colors without design team approval.
- */
-
 // Light Theme Colors (Default)
 export const lightColors = {
   // Base Colors

@@ -1,8 +1,10 @@
 import '@/app/globals.css'
-import { ClientSideProviders } from '@/components/ClientSideProviders'
-import { Spinner } from '@/components/ui/Spinner'
-import { TextProvider } from '@/lib/contexts/TextContext'
-import { LayoutProps } from '@/lib/types/types'
+import Footer from '@/components/layout/Footer'
+import Navigation from '@/components/layout/Navigation'
+import { NavigationSkeleton } from '@/components/ui/loading/Skeleton/SkeletonKit'
+import { ClientSideProviders } from '@/lib/providers/ClientSideProviders'
+import { TextProvider } from '@/lib/providers/TextContext'
+import { LayoutProps } from '@/lib/types'
 import { cn } from '@/lib/utils/classnames'
 import { Metadata } from 'next'
 import { Suspense } from 'react'
@@ -26,11 +28,30 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps) {
   return (
     <html lang="ko">
-      <body className={cn('min-h-screen w-full bg-background')}>
+      <body className={cn('relative min-h-screen w-full h-full bg-background')}>
         <TextProvider>
-          <Suspense fallback={<Spinner />}>{children}</Suspense>
+          <Suspense
+            fallback={
+              <header className="fixed w-full bg-background z-50 items-center justify-center">
+                <NavigationSkeleton />
+              </header>
+            }
+          >
+            <header
+              role="navigation"
+              className={cn(
+                'fixed w-full bg-background z-50 items-center justify-center',
+              )}
+            >
+              <Navigation />
+            </header>
+            {children}
+          </Suspense>
           <ClientSideProviders />
         </TextProvider>
+        <footer role="contentinfo">
+          <Footer />
+        </footer>
       </body>
     </html>
   )

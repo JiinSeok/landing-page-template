@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/Button/Button'
-import { useStepper } from '@/components/ui/StepperKit'
+import { useStepper } from '@/components/ui/containers/StepperKit'
 import koMessages from '@/lib/constants/locales/ko.json'
 import React from 'react'
 

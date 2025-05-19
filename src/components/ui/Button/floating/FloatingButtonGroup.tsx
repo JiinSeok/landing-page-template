@@ -6,7 +6,7 @@
  * 수직으로 여러 버튼을 담을 수 있는 플로팅 버튼 그룹 컴포넌트입니다.
  * 버튼 설정 배열을 받아 .map()을 사용하여 동적으로 버튼을 생성합니다.
  */
-import FloatingButton from '@/components/ui/Button/FloatingButton'
+import FloatingButton from '@/components/ui/Button/floating/index'
 import React, { ReactNode } from 'react'
 
 export interface ButtonConfig {

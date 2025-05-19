@@ -9,7 +9,7 @@ import { JSX } from 'react'
  * 전화 문의, 이메일 문의, 자주 묻는 질문 등의 도움말 옵션을 포함합니다.
  * 버튼 설정 배열을 사용하여 동적으로 버튼을 생성합니다.
  */
-import FloatingButtonGroup, { ButtonConfig } from '../FloatingButtonGroup'
+import FloatingButtonGroup, { ButtonConfig } from './FloatingButtonGroup'
 
 export default function HelpFloatingButton(): JSX.Element {
   // 버튼 설정 배열 정의

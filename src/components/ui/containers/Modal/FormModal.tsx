@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/Button/Button'
+import Modal, { ModalProps } from '@/components/ui/containers/Modal/Modal'
 /**
  * FormModal 컴포넌트
  *
@@ -8,8 +9,7 @@ import { Button } from '@/components/ui/Button/Button'
  * Modal 컴포넌트를 기반으로 하며, Form 컴포넌트를 사용하여 폼 기능을 구현합니다.
  * 이름과 조직 이름을 입력받아 처리합니다.
  */
-import Form from '@/components/ui/Form/Form'
-import Modal, { ModalProps } from '@/components/ui/Modal/Modal'
+import Form from '@/components/ui/input/Form'
 import { cn } from '@/lib/utils/classnames'
 import { FieldValues } from 'react-hook-form'
 

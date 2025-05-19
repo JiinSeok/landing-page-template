@@ -1,4 +1,4 @@
-import { Spinner } from '@/components/ui/Spinner'
+import { Spinner } from '@/components/ui/loading/Spinner'
 
 export default function LoadingPage() {
   return (

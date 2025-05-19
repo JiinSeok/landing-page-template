@@ -120,10 +120,10 @@
     }
 }
 
-/* Phone mockup styling for demo showcase */
+/* Phone mockup styling for demo showcase - iPhone 16 design */
 .phone-mockup {
     position: relative;
-    border-radius: 2rem;
+    border-radius: 1.75rem; /* Slightly less rounded corners for iPhone 16 */
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
     overflow: hidden;
 }
@@ -131,36 +131,33 @@
 .phone-mockup::before {
     content: "";
     position: absolute;
-    top: 0;
+    top: 0.5rem; /* Moved down from the edge */
     left: 50%;
     transform: translateX(-50%);
-    width: 40%;
-    height: 1.5rem;
-    background-color: var(--card);
-    border-bottom-left-radius: 0.75rem;
-    border-bottom-right-radius: 0.75rem;
+    width: 30%; /* Dynamic Island is narrower */
+    height: 0.85rem; /* Dynamic Island is shorter */
+    background-color: #000; /* Always black regardless of theme */
+    border-radius: 1rem; /* Pill shape for Dynamic Island */
     z-index: 10;
-}
-
-.dark .phone-mockup::before {
-    background-color: #1a1a1a;
 }
 
 .phone-mockup::after {
     content: "";
     position: absolute;
-    bottom: 0.5rem;
+    bottom: 0.3rem;
     left: 50%;
     transform: translateX(-50%);
-    width: 30%;
-    height: 0.25rem;
-    background-color: rgba(0, 0, 0, 0.2);
-    border-radius: 0.125rem;
+    width: 34%;
+    height: 0.2rem;
+    background-color: #000000;
+    opacity: 0.3;
+    border-radius: 0.1rem;
     z-index: 10;
 }
 
 .dark .phone-mockup::after {
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: #ffffff;
+    opacity: 0.3;
 }
 
 /* Callout shape styling */

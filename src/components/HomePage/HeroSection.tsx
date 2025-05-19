@@ -1,6 +1,5 @@
 'use client'
 
-import AppDownloadButton from '@/components/ui/Button/AppDownloadButton'
 /**
  * 히어로 섹션 컴포넌트
  *
@@ -8,6 +7,7 @@ import AppDownloadButton from '@/components/ui/Button/AppDownloadButton'
  * 주요 제목, 설명, CTA 버튼, 그리고 시각적 요소를 포함합니다.
  */
 import { Button } from '@/components/ui/Button/Button'
+import AppDownloadButton from '@/components/ui/Button/specialized/AppDownloadButton'
 import koMessages from '@/lib/constants/locales/ko.json'
 
 export default function HeroSection() {

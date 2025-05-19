@@ -144,7 +144,7 @@
       "privacy": "개인정보 처리방침",
       "terms": "서비스 약관",
       "cookies": "쿠키 정책",
-      "copyright": "© {year} NEXCA. 모든 권리 보유.",
+      "copyright": "© 2025 NEXCA. All Rights Reserved.",
       "social": {
         "twitter": "트위터",
         "github": "깃허브",
@@ -203,5 +203,9 @@
       "summary": "문의 내용 확인",
       "disclaimer": "제출하신 문의사항은 영업일 기준 1-2일 내에 답변드리겠습니다. 감사합니다."
     }
+  },
+  "LoadingPage": {
+    "title": "로딩 중",
+    "message": "콘텐츠를 준비하는 동안 잠시만 기다려주세요..."
   }
 }

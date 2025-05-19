@@ -1,12 +1,12 @@
 'use client'
 
 import { Button } from '@/components/ui/Button/Button'
-import { ContainerKit } from '@/components/ui/ContainerKit'
+import { Container } from '@/components/ui/containers/ContainerKit'
 /**
  * 출시 알림 섹션 컴포넌트
  * 사용자가 이메일을 등록하여 출시 소식을 받을 수 있는 섹션입니다.
  */
-import Form from '@/components/ui/Form/Form'
+import Form from '@/components/ui/input/Form'
 import koMessages from '@/lib/constants/locales/ko.json'
 import { useState } from 'react'
 
@@ -22,12 +22,12 @@ export default function ReleaseNotificationSection() {
   }
 
   return (
-    <ContainerKit.Section
+    <Container.Section
       id="release-notification"
       aria-labelledby="release-heading"
       className="w-full py-20 bg-gradient-to-b from-background to-secondary/20"
     >
-      <ContainerKit.SectionHeader
+      <Container.SectionHeader
         title={homePage.sections.release.title}
         description={homePage.sections.release.description}
       />
@@ -66,6 +66,6 @@ export default function ReleaseNotificationSection() {
           </Button>
         </div>
       </Form>
-    </ContainerKit.Section>
+    </Container.Section>
   )
 }

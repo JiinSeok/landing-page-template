@@ -1,6 +1,6 @@
 'use client'
 
-import { ContainerKit } from '@/components/ui/ContainerKit'
+import { Container } from '@/components/ui/containers/ContainerKit'
 import koMessages from '@/lib/constants/locales/ko.json'
 
 /**
@@ -28,11 +28,11 @@ export default function BenefitsSection() {
   ]
 
   return (
-    <ContainerKit.Section
+    <Container.Section
       aria-labelledby="benefits-heading"
       className="bg-secondary/20"
     >
-      <ContainerKit.SectionHeader
+      <Container.SectionHeader
         title={koMessages.HomePage.sections.benefits.title}
         description={koMessages.HomePage.sections.benefits.description}
       />
@@ -159,6 +159,6 @@ export default function BenefitsSection() {
           </div>
         </div>
       </div>
-    </ContainerKit.Section>
+    </Container.Section>
   )
 }
