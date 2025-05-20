@@ -85,9 +85,9 @@ export default function DemoShowcase({
   }
 
   // 아이템 개수 설정 함수 (SliderKit 컴포넌트에서 호출)
-  const setItems = (count: number) => {
-    setItemsCount(count)
-  }
+  // const setItems = (count: number) => {
+  //   setItemsCount(count)
+  // }
 
   return (
     <DemoShowcaseContext.Provider
@@ -143,7 +143,7 @@ function SliderKit({ children, className }: SliderProps) {
   const { sliderRef } = useDemoShowcase()
 
   // 자식 요소 수를 계산하여 컨텍스트에 설정
-  const childrenArray = React.Children.toArray(children)
+  // const childrenArray = React.Children.toArray(children)
   const { setCurrentIndex } = useDemoShowcase()
 
   // 컴포넌트 마운트 시 아이템 개수 업데이트
@@ -160,18 +160,19 @@ function SliderKit({ children, className }: SliderProps) {
 
   // Add event listener to update center status when scrolling
   useEffect(() => {
+    const currentSliderRef = sliderRef.current
     const handleScroll = () => {
       // This will trigger a re-render which will cause the SliderItems to check their position
       setCurrentIndex((prev: number) => prev)
     }
 
-    if (sliderRef.current) {
-      sliderRef.current.addEventListener('scroll', handleScroll)
+    if (currentSliderRef) {
+      currentSliderRef.addEventListener('scroll', handleScroll)
     }
 
     return () => {
-      if (sliderRef.current) {
-        sliderRef.current.removeEventListener('scroll', handleScroll)
+      if (currentSliderRef) {
+        currentSliderRef.removeEventListener('scroll', handleScroll)
       }
     }
   }, [sliderRef, setCurrentIndex])
@@ -260,7 +261,7 @@ function SliderItem({ children, className, href, title }: SliderItemProps) {
   }, [currentIndex, isCenter])
 
   // 명시적인 너비와 높이 (9:16 비율)
-  const width = 900
+  // const width = 900
   const height = 1600
 
   const content = (
@@ -532,7 +533,7 @@ interface SliderItemSkeletonProps {
 
 function SliderItemSkeleton({ className }: SliderItemSkeletonProps) {
   // 명시적인 너비와 높이 (9:16 비율) - SliderItem과 동일하게 유지
-  const width = 900
+  // const width = 900
   const height = 1600
 
   return (

@@ -8,7 +8,9 @@
         "package-lock.json",
         "*.min.*"
       ],
-      "options": { "parser": "json" }
+      "options": {
+        "parser": "json"
+      }
     }
   ],
   "trailingComma": "all",
@@ -16,19 +18,5 @@
   "endOfLine": "lf",
   "arrowParens": "always",
   "singleQuote": true,
-  "semi": false,
-  "importOrder": [
-    "^@utils/(.*)$",
-    "^@apis/(.*)$",
-    "^@hooks/(.*)$",
-    "^@recoils/(.*)$",
-    "^@pages/(.*)$",
-    "^@base/(.*)$",
-    "^@common/(.*)$",
-    "^@components/(.*)$",
-    "^@styles/(.*)$",
-    "^[./]"
-  ],
-  "importOrderSeparation": true,
-  "importOrderSortSpecifiers": true
+  "semi": false
 }

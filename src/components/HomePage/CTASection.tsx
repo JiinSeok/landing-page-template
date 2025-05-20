@@ -13,17 +13,10 @@ import ContactDialog from '@/components/ui/containers/Modal/ContactDialog'
 import koMessages from '@/lib/constants/locales/ko.json'
 import { useModal } from '@/lib/hooks/useModal'
 import { Link } from '@/navigation'
-import React, { JSX, useState } from 'react'
+import React, { JSX } from 'react'
 
 export default function CTASection(): JSX.Element {
   const { openModal, closeModal, modalName } = useModal()
-  // 폼 데이터 상태 관리
-  const [formData, setFormData] = useState<Record<string, any>>({})
-  const handleSubmit = (): void => {
-    // 여기서 백엔드로 데이터를 전송합니다
-    console.log('최종 폼 데이터:', formData)
-    closeModal()
-  }
 
   return (
     <Container.Section aria-labelledby="cta-heading">

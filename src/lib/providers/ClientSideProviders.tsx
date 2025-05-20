@@ -7,7 +7,7 @@ import { Toaster } from 'sonner'
  * This component is rendered at the end of the body to ensure it doesn't
  * interfere with server-side rendering of the main content
  */
-export function ClientSideProviders() {
+export default function ClientSideProviders() {
   return (
     <>
       <Toaster richColors position="top-center" />

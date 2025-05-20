@@ -13,7 +13,10 @@ interface ModalState {
 interface UseModalReturn {
   modalName: string | null
   modalProps: Record<string, ModalPropsValue> | null | undefined
-  openModal: (modalName: string, modalProps?: Record<string, ModalPropsValue>) => void
+  openModal: (
+    modalName: string,
+    modalProps?: Record<string, ModalPropsValue>,
+  ) => void
   closeModal: () => void
 }
 

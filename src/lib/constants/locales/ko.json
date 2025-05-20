@@ -207,5 +207,20 @@
   "LoadingPage": {
     "title": "로딩 중",
     "message": "콘텐츠를 준비하는 동안 잠시만 기다려주세요..."
+  },
+  "ErrorPage": {
+    "title": "문제가 발생했습니다",
+    "description": "불편을 드려 죄송합니다. 저희 팀에 이 문제가 통보되었습니다.",
+    "tryAgain": "다시 시도",
+    "returnHome": "홈으로 돌아가기",
+    "errorId": "오류 ID"
+  },
+  "NotFoundPage": {
+    "code": "404",
+    "title": "페이지를 찾을 수 없습니다",
+    "description": "찾으시는 페이지가 존재하지 않거나 이동되었습니다.",
+    "returnHome": "홈으로 돌아가기",
+    "contactSupport": "고객 지원에 문의하기",
+    "contactMessage": "이 오류가 계속되면 고객 지원팀에 문의하세요."
   }
 }

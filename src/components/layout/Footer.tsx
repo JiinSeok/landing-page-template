@@ -9,11 +9,7 @@ import koMessages from '@/lib/constants/locales/ko.json'
 import { Link } from '@/navigation'
 
 export default function Footer() {
-  // 다국어 지원을 위한 JSON 직접 접근
   const homePage = koMessages.HomePage
-
-  // 현재 연도 계산
-  const currentYear = new Date().getFullYear()
 
   return (
     <footer className="w-full py-16 bg-card">

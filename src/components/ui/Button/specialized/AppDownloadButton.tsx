@@ -41,7 +41,8 @@ export default function AppDownloadButton({
 
     // PC OS 감지 (Windows, macOS, Linux)
     const isWindows = /Windows/.test(userAgent)
-    const isMac = /Macintosh/.test(userAgent) && !/iPhone|iPad|iPod/.test(userAgent)
+    const isMac =
+      /Macintosh/.test(userAgent) && !/iPhone|iPad|iPod/.test(userAgent)
     const isLinux = /Linux/.test(userAgent) && !/Android/.test(userAgent)
     const isPC = isWindows || isMac || isLinux
 
@@ -56,18 +57,24 @@ export default function AppDownloadButton({
         setAppStoreUrl('https://apps.apple.com/app/nexca/id123456789')
       } else {
         // Windows 및 Linux 사용자를 위한 URL
-        setAppStoreUrl('https://play.google.com/store/apps/details?id=co.nexca.app')
+        setAppStoreUrl(
+          'https://play.google.com/store/apps/details?id=co.nexca.app',
+        )
       }
     } else if (isMobile) {
       // 모바일 환경에 따라 다른 URL 제공
       if (isIOS) {
         setAppStoreUrl('https://apps.apple.com/app/nexca/id123456789')
       } else {
-        setAppStoreUrl('https://play.google.com/store/apps/details?id=co.nexca.app')
+        setAppStoreUrl(
+          'https://play.google.com/store/apps/details?id=co.nexca.app',
+        )
       }
     } else {
       // 기타 환경에 대한 기본 URL
-      setAppStoreUrl('https://play.google.com/store/apps/details?id=co.nexca.app')
+      setAppStoreUrl(
+        'https://play.google.com/store/apps/details?id=co.nexca.app',
+      )
     }
   }, [])
 

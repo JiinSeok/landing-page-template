@@ -33,7 +33,6 @@ export default function ContactDialog({
           </p>
         </Modal.Title>
         <Form formId="contact" onSubmit={handleSubmit}>
-          {/* 이름 필드 */}
           <Form.Fieldset>
             <Form.Field>
               <Form.Legend required className="text-lg font-medium mb-2">
@@ -49,7 +48,6 @@ export default function ContactDialog({
             </Form.Field>
           </Form.Fieldset>
 
-          {/* 조직명 필드 (선택사항) */}
           <Form.Fieldset>
             <Form.Field>
               <Form.Legend className="text-lg font-medium mb-2">
@@ -64,7 +62,6 @@ export default function ContactDialog({
             </Form.Field>
           </Form.Fieldset>
 
-          {/* 이메일 필드 */}
           <Form.Fieldset>
             <Form.Field>
               <Form.Legend required className="text-lg font-medium mb-2">
@@ -80,7 +77,6 @@ export default function ContactDialog({
             </Form.Field>
           </Form.Fieldset>
 
-          {/* 문의 내용 텍스트 영역 */}
           <Form.Fieldset>
             <Form.Field>
               <Form.Legend required className="text-lg font-medium mb-2">
@@ -95,7 +91,6 @@ export default function ContactDialog({
             </Form.Field>
           </Form.Fieldset>
 
-          {/* 이전/제출 버튼 */}
           <div className="mt-4 flex justify-between">
             <div></div>
             <Button

@@ -1,4 +1,8 @@
-import { SectionSkeleton, Skeleton, SkeletonText } from '@/components/ui/loading/Skeleton/SkeletonKit'
+import {
+  SectionSkeleton,
+  Skeleton,
+  SkeletonText,
+} from '@/components/ui/loading/Skeleton/SkeletonKit'
 
 /**
  * Hero Section Skeleton

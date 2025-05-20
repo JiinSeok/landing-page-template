@@ -2,7 +2,6 @@ import '@/app/globals.css'
 import { HomePageSkeleton } from '@/components/HomePage/Skeleton'
 import Footer from '@/components/layout/Footer'
 import Navigation from '@/components/layout/Navigation'
-import { ClientSideProviders } from '@/lib/providers/ClientSideProviders'
 import { TextProvider } from '@/lib/providers/TextContext'
 import { LayoutProps } from '@/lib/types'
 import { cn } from '@/lib/utils/classnames'
@@ -40,12 +39,12 @@ export default function RootLayout({ children }: LayoutProps) {
               <Navigation />
             </header>
             {children}
+
+            <footer role="contentinfo">
+              <Footer />
+            </footer>
           </Suspense>
-          <ClientSideProviders />
         </TextProvider>
-        <footer role="contentinfo">
-          <Footer />
-        </footer>
       </body>
     </html>
   )

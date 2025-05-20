@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/Button/Button'
+import { useTranslations } from '@/lib/providers/TextContext'
 import Link from 'next/link'
 import { useEffect } from 'react'
 
@@ -10,6 +11,8 @@ interface ErrorPageProps {
 }
 
 export default function ErrorPage({ error, reset }: ErrorPageProps) {
+  const t = useTranslations('ErrorPage')
+
   useEffect(() => {
     // Log the error to an error reporting service
     console.error('Application error:', error)
@@ -35,10 +38,9 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
                 />
               </svg>
             </div>
-            <h1 className="text-3xl font-bold mb-4">Something went wrong</h1>
+            <h1 className="text-3xl font-bold mb-4">{t('title')}</h1>
             <p className="text-xl text-muted-foreground mb-8">
-              We apologize for the inconvenience. Our team has been notified of
-              this issue.
+              {t('description')}
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Button
@@ -46,7 +48,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
                 className="bg-primary text-primary-foreground hover:bg-primary/90"
                 onClick={reset}
               >
-                Try Again
+                {t('tryAgain')}
               </Button>
               <Button
                 asChild
@@ -54,13 +56,15 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
                 variant="outline"
                 className="border-primary text-primary hover:bg-primary/10"
               >
-                <Link href="/">Return Home</Link>
+                <Link href="/">{t('returnHome')}</Link>
               </Button>
             </div>
           </div>
         </div>
         {error.digest && (
-          <p className="text-muted-foreground">Error ID: {error.digest}</p>
+          <p className="text-muted-foreground">
+            {t('errorId')}: {error.digest}
+          </p>
         )}
       </div>
     </div>

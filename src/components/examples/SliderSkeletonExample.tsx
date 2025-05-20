@@ -3,7 +3,7 @@ import DemoShowcase from '@/components/ui/containers/SliderKit'
 
 /**
  * SliderSkeletonExample
- * 
+ *
  * 이 컴포넌트는 SliderItemSkeleton을 사용하는 예시를 보여줍니다.
  * 데이터 로딩 중에는 스켈레톤을 표시하고, 로딩이 완료되면 실제 슬라이더 아이템을 표시합니다.
  */

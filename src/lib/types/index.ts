@@ -78,16 +78,6 @@ export interface FormComponentProps extends UIComponentProps {
 export type ClickProps = ClickableProps
 
 // ==========================================
-// Accordion Types
-// ==========================================
-
-export interface AccordionItemProps extends ParentProps {
-  title: string
-}
-
-export interface AccordionProps extends ParentProps {}
-
-// ==========================================
 // Button Types
 // ==========================================
 
@@ -136,19 +126,12 @@ export type FloatingButtonContextType = {
   linkedinLink: string
 }
 
-export interface FloatingButtonGroupProps extends ParentProps {}
-
 export interface ToggleButtonProps {
   type: 'toc' | 'contact' | 'share' | 'help'
   icon: React.ReactNode
   iconSize?: string
   ariaLabelOpen?: string
   ariaLabelClose?: string
-}
-
-export interface ScrollButtonProps {
-  direction: 'top' | 'bottom'
-  ariaLabel?: string
 }
 
 export interface FloatingMenuProps extends ParentProps {
@@ -440,20 +423,6 @@ export type CombinedFormDetailsProps = FormDetailsProps &
   }
 
 // ==========================================
-// HomePage Types
-// ==========================================
-
-export type DemoItemType = 'image' | 'video'
-
-export interface DemoItem {
-  id: number
-  type: DemoItemType
-  src: string
-  alt: string
-  callout: string
-}
-
-// ==========================================
 // Layout Types
 // ==========================================
 
@@ -549,87 +518,6 @@ export interface SkeletonTextProps extends ClassNameProps {
 }
 
 // ==========================================
-// Slider Types
-// ==========================================
-
-export interface DemoShowcaseContextType {
-  currentIndex: number
-  setCurrentIndex: (index: number | ((prev: number) => number)) => void
-  itemsCount: number
-  setItemsCount: (count: number) => void
-  goToSlide: (index: number) => void
-  sliderRef: React.RefObject<HTMLDivElement | null>
-}
-
-export interface DemoShowcaseProps extends ParentProps {
-  autoSlideInterval?: number
-}
-
-export interface SliderItemProps extends ParentProps {
-  href?: string
-  title?: string
-}
-
-export interface SliderImageProps extends ClassNameProps {
-  src: string
-  alt: string
-  sizes?: string
-}
-
-export interface SliderVideoProps extends ClassNameProps {
-  src: string
-  title?: string
-  ariaLabel?: string
-  poster?: string
-}
-
-export interface SliderIndicatorsProps extends UIComponentProps {
-  labelledBy?: string
-}
-
-export interface SliderNavigationButtonsProps extends UIComponentProps {}
-
-// ==========================================
-// Spinner Types
-// ==========================================
-
-export interface SpinnerProps extends ClassNameProps {}
-
-// ==========================================
-// Stepper Types
-// ==========================================
-
-export interface StepperContextType {
-  currentStep: number
-  totalSteps: number
-  goToStep: (step: number) => void
-  nextStep: () => void
-  prevStep: () => void
-  isFirstStep: boolean
-  isLastStep: boolean
-}
-
-export interface StepperProps extends ParentProps {
-  initialStep?: number
-}
-
-export interface StepProps extends ParentProps {
-  title: string
-  description?: string
-}
-
-export interface StepContentProps extends ParentProps {
-  step: number
-}
-
-export interface StepNavigationProps extends ClassNameProps {
-  nextLabel?: string
-  prevLabel?: string
-  finishLabel?: string
-  onFinish?: () => void
-}
-
-// ==========================================
 // General Types
 // ==========================================
 
@@ -640,26 +528,7 @@ export interface HeaderProps extends UIComponentProps {
 
 export type LayoutProps = Readonly<ChildrenProps>
 
-export interface MenuItem {
-  id: string
-  name: string
-  icon: ReactNode
-  path: string
-}
-
-export interface BaseDashboardLayoutProps extends LayoutProps {
-  menuItems: MenuItem[]
-  title?: string
-  logoPath?: string
-  logoAlt?: string
-}
-
 export interface CustomMessage {
   title?: string
   message?: string
-}
-
-export interface MarkdownRendererProps {
-  content: string
-  className?: string
 }

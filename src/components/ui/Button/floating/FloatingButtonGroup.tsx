@@ -27,7 +27,6 @@ export interface FloatingButtonGroupProps {
 export default function FloatingButtonGroup({
   mainIcon,
   buttons,
-  title = '도움이 필요하신가요?',
   mainAriaLabel = '메뉴 열기',
   className,
 }: FloatingButtonGroupProps): React.JSX.Element {

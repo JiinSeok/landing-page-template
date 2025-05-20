@@ -1,4 +1,8 @@
-import { SectionSkeletonProps, SkeletonProps, SkeletonTextProps } from '@/components/ui/loading/Skeleton/types'
+import {
+  SectionSkeletonProps,
+  SkeletonProps,
+  SkeletonTextProps,
+} from '@/components/ui/loading/Skeleton/types'
 import { cn } from '@/lib/utils/classnames'
 
 /**

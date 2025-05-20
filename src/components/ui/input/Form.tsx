@@ -206,7 +206,6 @@ function Field({
   hidden,
 }: FieldProps) {
   const [fieldId, setFieldId] = useState<string>(htmlFor || '')
-  // @ts-ignore
   const { formId } = useFormContext()
   const fieldClass = cn(
     'flex gap-4',
@@ -394,7 +393,6 @@ function Textarea({
     minLength,
     maxLength,
   }
-  // @ts-ignore
   const { register, errors } = useFormContext()
   const { forId } = useFieldContext()
   const textareaClass = cn(
