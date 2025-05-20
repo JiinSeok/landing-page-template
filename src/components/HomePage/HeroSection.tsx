@@ -30,10 +30,7 @@ export default function HeroSection() {
           <p className="text-lg md:text-xl mb-10 text-muted-foreground leading-relaxed">
             {koMessages.HomePage.sections.hero.description}
           </p>
-          <nav
-            className="flex flex-col sm:flex-row gap-5"
-            aria-label="주요 액션"
-          >
+          <nav className="flex sm:flex-row gap-5" aria-label="주요 액션">
             <AppDownloadButton
               label={koMessages.HomePage.sections.hero['cta-download']}
               size="lg"
@@ -42,8 +39,8 @@ export default function HeroSection() {
             />
             <Button
               size="lg"
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
-              aria-label={koMessages.HomePage.sections.hero['cta-demo']}
+              className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-6 py-4 rounded-md"
+              aria-label={koMessages.HomePage.sections.hero['cta-contact']}
             >
               문의하기
             </Button>

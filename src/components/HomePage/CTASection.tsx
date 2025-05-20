@@ -1,8 +1,6 @@
 'use client'
 
 /**
- * CTA 섹션 컴포넌트
- *
  * 사용자 행동을 유도하는 Call-to-Action 섹션입니다.
  * 제목, 설명, 그리고 행동 버튼을 포함합니다.
  */
@@ -27,7 +25,7 @@ export default function CTASection(): JSX.Element {
       />
 
       {/* CTA 버튼 */}
-      <div className="flex flex-col sm:flex-row justify-center gap-4">
+      <div className="flex sm:flex-row justify-center gap-4">
         <AppDownloadButton
           label={koMessages.HomePage.sections.hero['cta-download']}
           size="lg"
