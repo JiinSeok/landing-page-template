@@ -30,14 +30,14 @@ export function FooterSection({
 }: FooterSectionProps) {
   return (
     <div className={cn('', className)}>
-      <h6 className="text-lg font-semibold mb-4">{title}</h6>
+      <h6 className="text-xl font-semibold mb-6">{title}</h6>
       {links && links.length > 0 && (
-        <ul className="space-y-2">
+        <ul className="space-y-4">
           {links.map((link, index) => (
             <li key={index}>
               <Link
                 href={link.href}
-                className="text-muted-foreground hover:text-primary transition-colors"
+                className="text-base text-muted-foreground hover:text-primary transition-colors"
               >
                 {link.label}
               </Link>

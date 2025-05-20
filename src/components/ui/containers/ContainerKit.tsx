@@ -1,6 +1,6 @@
 'use client'
 
-import { ComponentProps, HeaderProps } from '@/lib/types/types'
+import { ComponentProps, HeaderProps } from '@/lib/types'
 import { cn } from '@/lib/utils/classnames'
 
 /**
@@ -11,7 +11,7 @@ export function Container({ children, className, id }: ComponentProps) {
   return (
     <section
       id={id}
-      className={cn('w-full mx-auto px-6 py-20 md:px-8 lg:px-12', className)}
+      className={cn('w-full mx-auto px-6 py-24 md:px-8 lg:px-12', className)}
     >
       {children}
     </section>
@@ -23,7 +23,7 @@ export function Section({ children, className, id }: ComponentProps) {
     <section
       id={id}
       className={cn(
-        'w-full max-w-7xl mx-auto px-6 py-20 md:px-8 lg:px-12',
+        'w-full max-w-7xl mx-auto px-6 py-24 md:px-8 lg:px-12',
         className,
       )}
     >
@@ -35,11 +35,11 @@ export function Section({ children, className, id }: ComponentProps) {
 function SectionHeader({ id, title, description }: HeaderProps) {
   return (
     <>
-      <header className="text-center mb-16">
-        <h2 id={id} className="text-3xl md:text-4xl font-bold mb-4">
+      <header className="text-center mb-20">
+        <h2 id={id} className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
           {title}
         </h2>
-        <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+        <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
           {description}
         </p>
       </header>

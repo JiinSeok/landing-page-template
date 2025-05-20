@@ -3,9 +3,10 @@
 import Step1Form from '@/components/ui/containers/Modal/ContactDialog/Step1Form'
 import Step2Form from '@/components/ui/containers/Modal/ContactDialog/Step2Form'
 import Step3Confirmation from '@/components/ui/containers/Modal/ContactDialog/Step3Confirmation'
-import Modal, { ModalProps } from '@/components/ui/containers/Modal/Modal'
+import Modal from '@/components/ui/containers/Modal/Modal'
 import Stepper from '@/components/ui/containers/StepperKit'
 import koMessages from '@/lib/constants/locales/ko.json'
+import { ModalProps } from '@/lib/types'
 import React, { useState } from 'react'
 import { FieldValues } from 'react-hook-form'
 
@@ -43,7 +44,7 @@ export default function StepperDialog({
   return (
     <Modal
       isOpen={isOpen}
-      className={'w-max'}
+      className={'w-[700px]'}
       onRequestCloseAction={onRequestCloseAction}
     >
       {/* 닫기 버튼 */}
@@ -53,7 +54,7 @@ export default function StepperDialog({
         {/* 제목 */}
         <Modal.Title>
           {stepperDialog.title || '문의하기'}
-          <p className="text-muted-foreground mt-2 text-base font-normal">
+          <p className="text-muted-foreground mt-4 text-lg font-normal leading-relaxed">
             {stepperDialog.description ||
               '아래 양식을 작성하여 문의사항을 보내주세요.'}
           </p>
@@ -61,17 +62,17 @@ export default function StepperDialog({
 
         {/* 단계별 폼 */}
         <Stepper>
-          {/* 1단계: 기본 정보 */}
-          <Stepper.Step title={stepperDialog.step1.title || '기본 정보'}>
-            <Stepper.Content step={1}>
-              <Step1Form formData={formData} onSubmit={handleStepSubmit} />
+          {/* 2단계: 문의 내용 */}
+          <Stepper.Step title={stepperDialog.step1.title || '문의 내용'}>
+            <Stepper.Content step={0}>
+              <Step2Form formData={formData} onSubmit={handleStepSubmit} />
             </Stepper.Content>
           </Stepper.Step>
 
-          {/* 2단계: 문의 내용 */}
-          <Stepper.Step title={stepperDialog.step2.title || '문의 내용'}>
-            <Stepper.Content step={0}>
-              <Step2Form formData={formData} onSubmit={handleStepSubmit} />
+          {/* 1단계: 기본 정보 */}
+          <Stepper.Step title={stepperDialog.step2.title || '기본 정보'}>
+            <Stepper.Content step={1}>
+              <Step1Form formData={formData} onSubmit={handleStepSubmit} />
             </Stepper.Content>
           </Stepper.Step>
 

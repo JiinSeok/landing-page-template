@@ -118,6 +118,18 @@
     body {
         @apply bg-background text-foreground;
     }
+
+    /* Add cursor-pointer to all clickable elements */
+    button, 
+    a, 
+    [role="button"], 
+    input[type="submit"], 
+    input[type="button"], 
+    input[type="reset"], 
+    .cursor-pointer,
+    [data-slot="button"] {
+        @apply cursor-pointer;
+    }
 }
 
 /* Phone mockup styling for demo showcase - iPhone 16 design */

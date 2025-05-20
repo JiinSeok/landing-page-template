@@ -1,7 +1,7 @@
 import '@/app/globals.css'
+import { HomePageSkeleton } from '@/components/HomePage/Skeleton'
 import Footer from '@/components/layout/Footer'
 import Navigation from '@/components/layout/Navigation'
-import { NavigationSkeleton } from '@/components/ui/loading/Skeleton/SkeletonKit'
 import { ClientSideProviders } from '@/lib/providers/ClientSideProviders'
 import { TextProvider } from '@/lib/providers/TextContext'
 import { LayoutProps } from '@/lib/types'
@@ -30,13 +30,7 @@ export default function RootLayout({ children }: LayoutProps) {
     <html lang="ko">
       <body className={cn('relative min-h-screen w-full h-full bg-background')}>
         <TextProvider>
-          <Suspense
-            fallback={
-              <header className="fixed w-full bg-background z-50 items-center justify-center">
-                <NavigationSkeleton />
-              </header>
-            }
-          >
+          <Suspense fallback={<HomePageSkeleton />}>
             <header
               role="navigation"
               className={cn(

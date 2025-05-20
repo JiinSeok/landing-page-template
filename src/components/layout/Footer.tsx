@@ -16,10 +16,10 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="w-full py-12 bg-card">
-      <div className="max-w-7xl mx-auto px-4">
+    <footer className="w-full py-16 bg-card">
+      <div className="max-w-7xl mx-auto px-6">
         {/* 푸터 메인 영역 - 그리드 레이아웃 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
           {/* 법적 링크 */}
           <FooterSection
             title={homePage.footer.legal}
@@ -54,14 +54,14 @@ export default function Footer() {
         </div>
 
         {/* 푸터 하단 영역 - 저작권 및 소셜 미디어 */}
-        <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center">
+        <div className="pt-10 border-t border-border flex flex-col md:flex-row justify-between items-center">
           {/* 저작권 정보 */}
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-base">
             {homePage.footer.copyright}
           </p>
 
           {/* 소셜 미디어 링크 */}
-          <div className="flex space-x-6 mt-4 md:mt-0">
+          <div className="flex space-x-8 mt-6 md:mt-0">
             {/* 깃허브 */}
             <Link
               href="#"

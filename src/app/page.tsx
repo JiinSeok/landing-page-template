@@ -6,7 +6,6 @@ import DemoShowcaseSection from '@/components/HomePage/DemoShowcaseSection'
 import FAQSection from '@/components/HomePage/FAQSection'
 import FeaturesSection from '@/components/HomePage/FeaturesSection'
 import HeroSection from '@/components/HomePage/HeroSection'
-import ReleaseNotificationSection from '@/components/HomePage/ReleaseNotificationSection'
 import { JSX } from 'react'
 
 export default function HomePage(): JSX.Element {
@@ -28,8 +27,6 @@ export default function HomePage(): JSX.Element {
           <CTASection />
           {/* FAQ 섹션 */}
           <FAQSection />
-          {/* 출시 알림 섹션 */}
-          <ReleaseNotificationSection />
         </div>
       </main>
     </div>

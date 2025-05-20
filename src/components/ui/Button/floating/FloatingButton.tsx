@@ -7,7 +7,7 @@
  * 버튼 클릭 시 팝오버가 표시되며, 팝오버 외부를 클릭하면 팝오버가 닫힙니다.
  */
 import { Button } from '@/components/ui/Button/Button'
-import { ComponentProps } from '@/lib/types/types'
+import { ComponentProps } from '@/lib/types'
 import { cn } from '@/lib/utils/classnames'
 import { X } from 'lucide-react'
 import React, { ReactNode, useState } from 'react'

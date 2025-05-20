@@ -210,6 +210,17 @@ function SliderItem({ children, className, href, title }: SliderItemProps) {
   const { currentIndex } = useDemoShowcase()
   const itemRef = useRef<HTMLDivElement>(null)
   const [isCenter, setIsCenter] = useState(false)
+  const [isLoaded, setIsLoaded] = useState(false)
+
+  // 컴포넌트가 마운트되면 로드 상태를 true로 설정
+  useEffect(() => {
+    // 클라이언트 사이드 렌더링 시 크기 변동을 방지하기 위해 약간의 지연 후 로드 상태 변경
+    const timer = setTimeout(() => {
+      setIsLoaded(true)
+    }, 10)
+
+    return () => clearTimeout(timer)
+  }, [])
 
   // Check if this item is in the center of the viewport - 성능 최적화를 위해 throttle 적용
   useEffect(() => {
@@ -248,6 +259,10 @@ function SliderItem({ children, className, href, title }: SliderItemProps) {
     }
   }, [currentIndex, isCenter])
 
+  // 명시적인 너비와 높이 (9:16 비율)
+  const width = 900
+  const height = 1600
+
   const content = (
     <div
       className={cn(
@@ -258,6 +273,9 @@ function SliderItem({ children, className, href, title }: SliderItemProps) {
         !isCenter &&
           'after:absolute after:inset-0 after:bg-black/20 after:z-10',
       )}
+      style={{
+        minHeight: isLoaded ? 'auto' : `${height / 4}px`, // 로드 전 최소 높이 설정
+      }}
       role="figure"
       aria-label={title || '데모 이미지'}
     >
@@ -513,6 +531,10 @@ interface SliderItemSkeletonProps {
 }
 
 function SliderItemSkeleton({ className }: SliderItemSkeletonProps) {
+  // 명시적인 너비와 높이 (9:16 비율) - SliderItem과 동일하게 유지
+  const width = 900
+  const height = 1600
+
   return (
     <article
       className={cn(
@@ -527,6 +549,9 @@ function SliderItemSkeleton({ className }: SliderItemSkeletonProps) {
           'border border-gray-100 dark:border-gray-800',
           'phone-mockup', // Custom class for phone-like appearance
         )}
+        style={{
+          minHeight: `${height / 4}px`, // SliderItem과 동일한 최소 높이 설정
+        }}
         role="figure"
         aria-label="로딩 중"
       />

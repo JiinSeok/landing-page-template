@@ -58,9 +58,9 @@ export default function Step2Form({ formData, onSubmit }: Step2FormProps) {
               <option value="technical">
                 {stepperDialog.step2.categoryTechnical || '기술 지원'}
               </option>
-              <option value="pricing">
-                {stepperDialog.step2.categoryPricing || '가격 문의'}
-              </option>
+              {/*<option value="pricing">*/}
+              {/*  {stepperDialog.step2.categoryPricing || '가격 문의'}*/}
+              {/*</option>*/}
               <option value="partnership">
                 {stepperDialog.step2.categoryPartnership || '제휴 문의'}
               </option>

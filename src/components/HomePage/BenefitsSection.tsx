@@ -8,31 +8,31 @@ import koMessages from '@/lib/constants/locales/ko.json'
  * 텍스트 설명과 시각적 지표를 포함합니다.
  */
 
-export default function BenefitsSection() {
-  // 혜택 목록 데이터
-  const benefits = [
-    {
-      title: koMessages.HomePage.sections.benefits.productivity.title,
-      description:
-        koMessages.HomePage.sections.benefits.productivity.description,
-    },
-    {
-      title: koMessages.HomePage.sections.benefits.costs.title,
-      description: koMessages.HomePage.sections.benefits.costs.description,
-    },
-    {
-      title: koMessages.HomePage.sections.benefits['time-to-market'].title,
-      description:
-        koMessages.HomePage.sections.benefits['time-to-market'].description,
-    },
-  ]
+// 혜택 목록 데이터
+const benefits = [
+  {
+    title: koMessages.HomePage.sections.benefits.productivity.title,
+    description: koMessages.HomePage.sections.benefits.productivity.description,
+  },
+  {
+    title: koMessages.HomePage.sections.benefits.costs.title,
+    description: koMessages.HomePage.sections.benefits.costs.description,
+  },
+  {
+    title: koMessages.HomePage.sections.benefits['time-to-market'].title,
+    description:
+      koMessages.HomePage.sections.benefits['time-to-market'].description,
+  },
+]
 
+export default function BenefitsSection() {
   return (
     <Container.Section
       aria-labelledby="benefits-heading"
       className="bg-secondary/20"
     >
       <Container.SectionHeader
+        id="benefits-heading"
         title={koMessages.HomePage.sections.benefits.title}
         description={koMessages.HomePage.sections.benefits.description}
       />

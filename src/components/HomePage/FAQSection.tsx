@@ -18,6 +18,7 @@ export default function FAQSection() {
       className="bg-secondary/10"
     >
       <Container.SectionHeader
+        id="faq-heading"
         title={homePage.sections.faq.title}
         description={homePage.sections.faq.description}
       />

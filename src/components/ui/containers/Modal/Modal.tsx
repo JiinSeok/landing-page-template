@@ -10,7 +10,7 @@
  * 하위 컴포넌트를 통해 일관된 UI를 구성할 수 있습니다.
  */
 import { useModal } from '@/lib/hooks/useModal'
-import { ComponentProps } from '@/lib/types/types'
+import { ComponentProps } from '@/lib/types'
 import { cn } from '@/lib/utils/classnames'
 import { X } from 'lucide-react'
 import { JSX, ReactNode } from 'react'
@@ -37,7 +37,7 @@ export default function Modal({
   const { closeModal }: { closeModal: () => void } = useModal()
 
   const modalContentClass = cn(
-    'relative bg-white rounded-lg shadow-2xl p-10 w-lg max-w-lg mx-auto',
+    'relative bg-white rounded-lg shadow-2xl p-10 w-[600px] mx-auto',
     className,
   )
 
@@ -83,7 +83,7 @@ function Body({ children, className }: ComponentProps) {
  */
 function Footer({ children, className }: ComponentProps) {
   const footerClass = cn(
-    'flex flex-col sm:flex-row gap-4 justify-center mt-6',
+    'flex flex-col sm:flex-row gap-4 justify-between mt-6',
     className,
   )
   return <div className={footerClass}>{children}</div>
