@@ -12,7 +12,7 @@ import koMessages from '@/lib/constants/locales/ko.json'
  * Compound Component 패턴을 사용하여 UI 요소를 재사용 가능한 컴포넌트로 분리했습니다.
  * 제품 소개와 사용자 경험 여정을 설명하는 콜아웃을 추가했습니다.
  */
-import { JSX } from 'react'
+import { JSX, useEffect, useState } from 'react'
 
 // 데모 아이템 타입 정의
 type DemoItemType = 'image' | 'video'
@@ -30,6 +30,54 @@ interface DemoItem {
 const homePage = koMessages.HomePage
 
 export default function DemoShowcaseSection(): JSX.Element {
+  // 로딩 상태 관리
+  const [isLoading, setIsLoading] = useState(true)
+
+  // 컴포넌트 마운트 시 이미지 프리로딩 및 로딩 상태 변경
+  useEffect(() => {
+    // 최소 로딩 시간 (UX를 위해)
+    const minLoadingTime = 800 // 밀리초
+    const startTime = Date.now()
+
+    // 모든 이미지 로드 완료 여부 추적
+    let loadedImagesCount = 0
+    const totalImages = demoItems.length
+
+    // 로딩 완료 처리 함수
+    const handleLoadingComplete = () => {
+      const elapsedTime = Date.now() - startTime
+      if (elapsedTime < minLoadingTime) {
+        // 최소 로딩 시간이 지나지 않았으면 남은 시간만큼 대기
+        setTimeout(() => setIsLoading(false), minLoadingTime - elapsedTime)
+      } else {
+        // 최소 로딩 시간이 지났으면 바로 로딩 완료
+        setIsLoading(false)
+      }
+    }
+
+    // 각 이미지 로드 완료 처리
+    const handleImageLoaded = () => {
+      loadedImagesCount++
+      if (loadedImagesCount === totalImages) {
+        handleLoadingComplete()
+      }
+    }
+
+    // 이미지 프리로딩
+    demoItems.forEach((item) => {
+      const img = new Image()
+      img.onload = handleImageLoaded
+      img.onerror = handleImageLoaded // 에러 발생해도 카운트 (UX를 위해)
+      img.src = item.src
+    })
+
+    // 백업 타이머 (모든 이미지가 로드되지 않아도 일정 시간 후 로딩 완료)
+    const backupTimer = setTimeout(() => {
+      handleLoadingComplete()
+    }, 3000) // 3초 후 강제 로딩 완료
+
+    return () => clearTimeout(backupTimer)
+  }, [])
   return (
     <>
       <Container aria-labelledby="demo-heading" className={'w-full max-w-none'}>
@@ -42,47 +90,58 @@ export default function DemoShowcaseSection(): JSX.Element {
         {/* 데모 슬라이더 */}
         <DemoShowcase autoSlideInterval={2000} className={'pb-1'}>
           <DemoShowcase.Slider aria-labelledby="user-journey-heading">
-            {demoItems.map((item: DemoItem) => (
-              <img
-                key={item.id}
-                src={item.src}
-                alt={item.alt}
-                className={'rounded-lg relative p-0 m-0'}
-                loading={'lazy'}
-                decoding={'async'}
-                style={{
-                  maxHeight: '66.67vh', // 2/3 of viewport height
-                  margin: '0 auto', // Center horizontally
-                }}
-              />
-              // <DemoShowcase.SliderItem key={item.id} className={'pb-20'}>
-              //   <figure className="relative h-full p-0 m-0">
-              //     {item.type === 'image' ? (
-              //       <DemoShowcase.Image
-              //         src={item.src}
-              //         alt={item.alt}
-              //         sizes="(max-width: 640px) 90vw, (max-width: 1024px) 70vw, 50vw"
-              //       />
-              //     ) : (
-              //       <DemoShowcase.Video
-              //         src={item.src}
-              //         title={item.alt}
-              //         ariaLabel={item.alt}
-              //         poster={DEMO_POSTER_PATH(item.id)}
-              //       />
-              //     )}
-              //
-              //     {/* 콜아웃 */}
-              //     {/*<figcaption className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 p-4 rounded-lg shadow-lg max-w-[80%] text-black dark:text-white border border-gray-200 dark:border-gray-700 callout-shape">*/}
-              //     {/*  <ol className="list-decimal pl-5 space-y-1">*/}
-              //     {/*    <li className="text-xs md:text-sm font-medium">*/}
-              //     {/*      {item.callout}*/}
-              //     {/*    </li>*/}
-              //     {/*  </ol>*/}
-              //     {/*</figcaption>*/}
-              //   </figure>
-              // </DemoShowcase.SliderItem>
-            ))}
+            {isLoading ? (
+              // 로딩 중일 때 스켈레톤 표시 (실제 아이템 개수와 동일하게)
+              <>
+                {demoItems.map((item) => (
+                  <DemoShowcase.SliderItemSkeleton key={item.id} />
+                ))}
+              </>
+            ) : (
+              // 로딩 완료 후 실제 콘텐츠 표시
+              demoItems.map((item: DemoItem) => (
+                <img
+                  key={item.id}
+                  src={item.src}
+                  alt={item.alt}
+                  className={'rounded-lg relative p-0 m-0'}
+                  loading={'lazy'}
+                  decoding={'async'}
+                  style={{
+                    maxHeight: '70vh', // 2/3 of viewport height
+                    maxWidth: '90vw 70vw 50vw',
+                    margin: '0 auto', // Center horizontally
+                  }}
+                />
+                // <DemoShowcase.SliderItem key={item.id} className={'pb-20'}>
+                //   <figure className="relative h-full p-0 m-0">
+                //     {item.type === 'image' ? (
+                //       <DemoShowcase.Image
+                //         src={item.src}
+                //         alt={item.alt}
+                //         sizes="(max-width: 640px) 90vw, (max-width: 1024px) 70vw, 50vw"
+                //       />
+                //     ) : (
+                //       <DemoShowcase.Video
+                //         src={item.src}
+                //         title={item.alt}
+                //         ariaLabel={item.alt}
+                //         poster={DEMO_POSTER_PATH(item.id)}
+                //       />
+                //     )}
+                //
+                //     {/* 콜아웃 */}
+                //     {/*<figcaption className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 p-4 rounded-lg shadow-lg max-w-[80%] text-black dark:text-white border border-gray-200 dark:border-gray-700 callout-shape">*/}
+                //     {/*  <ol className="list-decimal pl-5 space-y-1">*/}
+                //     {/*    <li className="text-xs md:text-sm font-medium">*/}
+                //     {/*      {item.callout}*/}
+                //     {/*    </li>*/}
+                //     {/*  </ol>*/}
+                //     {/*</figcaption>*/}
+                //   </figure>
+                // </DemoShowcase.SliderItem>
+              ))
+            )}
           </DemoShowcase.Slider>
           {/* 네비게이션 인디케이터 */}
           <DemoShowcase.Indicators
