@@ -2,6 +2,7 @@
 
 import { Container } from '@/components/ui/containers/ContainerKit'
 import DemoShowcase from '@/components/ui/containers/SliderKit'
+import { demoItems } from '@/lib/constants/homepage'
 import koMessages from '@/lib/constants/locales/ko.json'
 /**
  * 데모 쇼케이스 섹션 컴포넌트
@@ -28,38 +29,6 @@ interface DemoItem {
 // 다국어 지원을 위한 JSON 직접 접근
 const homePage = koMessages.HomePage
 
-// 데모 이미지/영상 데이터
-const demoItems: DemoItem[] = [
-  {
-    id: 1,
-    type: 'image',
-    src: '/images/demo/app-demo-1.png',
-    alt: homePage.sections.demo.item1.alt,
-    callout: homePage.sections.demo.item1.callout,
-  },
-  {
-    id: 2,
-    type: 'image',
-    src: '/images/demo/app-demo-2.png',
-    alt: homePage.sections.demo.item2.alt,
-    callout: homePage.sections.demo.item2.callout,
-  },
-  {
-    id: 3,
-    type: 'image',
-    src: '/images/demo/app-demo-3.png',
-    alt: homePage.sections.demo.item3.alt,
-    callout: homePage.sections.demo.item3.callout,
-  },
-  {
-    id: 4,
-    type: 'video',
-    src: '/videos/app-demo.mp4',
-    alt: homePage.sections.demo.item4.alt,
-    callout: homePage.sections.demo.item4.callout,
-  },
-]
-
 export default function DemoShowcaseSection(): JSX.Element {
   return (
     <>
@@ -72,38 +41,47 @@ export default function DemoShowcaseSection(): JSX.Element {
         />
         {/* 데모 슬라이더 */}
         <DemoShowcase autoSlideInterval={2000} className={'pb-1'}>
-          <DemoShowcase.Slider
-            aria-labelledby="user-journey-heading"
-            className={''}
-          >
+          <DemoShowcase.Slider aria-labelledby="user-journey-heading">
             {demoItems.map((item: DemoItem) => (
-              <DemoShowcase.SliderItem key={item.id} className={'py-5 pb-20'}>
-                <figure className="relative h-full">
-                  {item.type === 'image' ? (
-                    <DemoShowcase.Image
-                      src={item.src}
-                      alt={item.alt}
-                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 70vw, 50vw"
-                    />
-                  ) : (
-                    <DemoShowcase.Video
-                      src={item.src}
-                      title={item.alt}
-                      ariaLabel={item.alt}
-                      poster={`/images/demo/poster-${item.id}.jpg`}
-                    />
-                  )}
-
-                  {/* 콜아웃 */}
-                  {/*<figcaption className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 p-4 rounded-lg shadow-lg max-w-[80%] text-black dark:text-white border border-gray-200 dark:border-gray-700 callout-shape">*/}
-                  {/*  <ol className="list-decimal pl-5 space-y-1">*/}
-                  {/*    <li className="text-xs md:text-sm font-medium">*/}
-                  {/*      {item.callout}*/}
-                  {/*    </li>*/}
-                  {/*  </ol>*/}
-                  {/*</figcaption>*/}
-                </figure>
-              </DemoShowcase.SliderItem>
+              <img
+                key={item.id}
+                src={item.src}
+                alt={item.alt}
+                className={'rounded-lg relative p-0 m-0'}
+                loading={'lazy'}
+                decoding={'async'}
+                style={{
+                  maxHeight: '66.67vh', // 2/3 of viewport height
+                  margin: '0 auto', // Center horizontally
+                }}
+              />
+              // <DemoShowcase.SliderItem key={item.id} className={'pb-20'}>
+              //   <figure className="relative h-full p-0 m-0">
+              //     {item.type === 'image' ? (
+              //       <DemoShowcase.Image
+              //         src={item.src}
+              //         alt={item.alt}
+              //         sizes="(max-width: 640px) 90vw, (max-width: 1024px) 70vw, 50vw"
+              //       />
+              //     ) : (
+              //       <DemoShowcase.Video
+              //         src={item.src}
+              //         title={item.alt}
+              //         ariaLabel={item.alt}
+              //         poster={DEMO_POSTER_PATH(item.id)}
+              //       />
+              //     )}
+              //
+              //     {/* 콜아웃 */}
+              //     {/*<figcaption className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 p-4 rounded-lg shadow-lg max-w-[80%] text-black dark:text-white border border-gray-200 dark:border-gray-700 callout-shape">*/}
+              //     {/*  <ol className="list-decimal pl-5 space-y-1">*/}
+              //     {/*    <li className="text-xs md:text-sm font-medium">*/}
+              //     {/*      {item.callout}*/}
+              //     {/*    </li>*/}
+              //     {/*  </ol>*/}
+              //     {/*</figcaption>*/}
+              //   </figure>
+              // </DemoShowcase.SliderItem>
             ))}
           </DemoShowcase.Slider>
           {/* 네비게이션 인디케이터 */}

@@ -1,4 +1,4 @@
-import React, { JSX, ReactNode } from 'react'
+import { JSX, ReactNode } from 'react'
 
 export interface ClickProps {
   onClick?: () => void
@@ -9,14 +9,12 @@ export type ParentProps = {
   className?: string
 }
 
-export type ComponentProps<
-  T extends keyof React.JSX.IntrinsicElements = 'div',
-> = {
+export type ComponentProps<T extends keyof JSX.IntrinsicElements = 'div'> = {
   children?: ReactNode
   className?: string
   as?: keyof JSX.IntrinsicElements
   id?: string
-} & React.JSX.IntrinsicElements[T]
+} & JSX.IntrinsicElements[T]
 
 export interface HeaderProps extends ComponentProps {
   id?: string

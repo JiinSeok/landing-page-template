@@ -2,28 +2,12 @@
 
 import { Container } from '@/components/ui/containers/ContainerKit'
 import koMessages from '@/lib/constants/locales/ko.json'
+import { benefits, metrics } from '@/lib/constants/homepage'
 
 /**
  * 혜택 섹션 컴포넌트
  * 텍스트 설명과 시각적 지표를 포함합니다.
  */
-
-// 혜택 목록 데이터
-const benefits = [
-  {
-    title: koMessages.HomePage.sections.benefits.productivity.title,
-    description: koMessages.HomePage.sections.benefits.productivity.description,
-  },
-  {
-    title: koMessages.HomePage.sections.benefits.costs.title,
-    description: koMessages.HomePage.sections.benefits.costs.description,
-  },
-  {
-    title: koMessages.HomePage.sections.benefits['time-to-market'].title,
-    description:
-      koMessages.HomePage.sections.benefits['time-to-market'].description,
-  },
-]
 
 export default function BenefitsSection() {
   return (
@@ -103,13 +87,13 @@ export default function BenefitsSection() {
                         {koMessages.HomePage.sections.benefits.metrics.accuracy}
                       </span>
                       <span className="text-xs md:text-sm font-medium">
-                        98%
+                        {metrics.accuracy.value}
                       </span>
                     </div>
                     <div className="w-full bg-secondary rounded-full h-2">
                       <div
                         className="bg-chart-1 h-2 rounded-full"
-                        style={{ width: '98%' }}
+                        style={{ width: metrics.accuracy.width }}
                       ></div>
                     </div>
                   </div>
@@ -125,13 +109,13 @@ export default function BenefitsSection() {
                         }
                       </span>
                       <span className="text-xs md:text-sm font-medium">
-                        120ms
+                        {metrics.responseTime.value}
                       </span>
                     </div>
                     <div className="w-full bg-secondary rounded-full h-2">
                       <div
                         className="bg-chart-3 h-2 rounded-full"
-                        style={{ width: '85%' }}
+                        style={{ width: metrics.responseTime.width }}
                       ></div>
                     </div>
                   </div>
@@ -143,13 +127,13 @@ export default function BenefitsSection() {
                         {koMessages.HomePage.sections.benefits.metrics.uptime}
                       </span>
                       <span className="text-xs md:text-sm font-medium">
-                        99.9%
+                        {metrics.uptime.value}
                       </span>
                     </div>
                     <div className="w-full bg-secondary rounded-full h-2">
                       <div
                         className="bg-chart-4 h-2 rounded-full"
-                        style={{ width: '99.9%' }}
+                        style={{ width: metrics.uptime.width }}
                       ></div>
                     </div>
                   </div>

@@ -3,6 +3,7 @@
 import { Button } from '@/components/ui/Button/Button'
 import AppDownloadButton from '@/components/ui/Button/specialized/AppDownloadButton'
 import koMessages from '@/lib/constants/locales/ko.json'
+import { CTA_TEXT } from '@/lib/constants/homepage'
 import { Link } from '@/navigation'
 
 export default function HeroSection() {
@@ -42,7 +43,7 @@ export default function HeroSection() {
               className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-6 py-4 rounded-md"
               aria-label={koMessages.HomePage.sections.hero['cta-contact']}
             >
-              문의하기
+              {CTA_TEXT.CONTACT}
             </Button>
 
             <Link href={'#demo-heading'}>
@@ -52,7 +53,7 @@ export default function HeroSection() {
                 className="border-primary text-primary hover:bg-primary/10 text-lg px-6 py-4 rounded-md"
                 aria-label={koMessages.HomePage.sections.hero['cta-demo']}
               >
-                미리보기
+                {CTA_TEXT.PREVIEW}
               </Button>
             </Link>
           </nav>

@@ -8,43 +8,7 @@ import { Container } from '@/components/ui/containers/ContainerKit'
  * 각 기능은 아이콘, 제목, 설명을 포함합니다.
  */
 import koMessages from '@/lib/constants/locales/ko.json'
-
-// 기능 목록 데이터
-const features = [
-  {
-    title: koMessages.HomePage.sections.features['model-management'].title,
-    description:
-      koMessages.HomePage.sections.features['model-management'].description,
-    icon: '🤖',
-  },
-  {
-    title: koMessages.HomePage.sections.features.analytics.title,
-    description: koMessages.HomePage.sections.features.analytics.description,
-    icon: '📊',
-  },
-  {
-    title: koMessages.HomePage.sections.features.infrastructure.title,
-    description:
-      koMessages.HomePage.sections.features.infrastructure.description,
-    icon: '☁️',
-  },
-  {
-    title: koMessages.HomePage.sections.features.collaboration.title,
-    description:
-      koMessages.HomePage.sections.features.collaboration.description,
-    icon: '👥',
-  },
-  {
-    title: koMessages.HomePage.sections.features.api.title,
-    description: koMessages.HomePage.sections.features.api.description,
-    icon: '🔌',
-  },
-  {
-    title: koMessages.HomePage.sections.features.security.title,
-    description: koMessages.HomePage.sections.features.security.description,
-    icon: '🔒',
-  },
-]
+import { features } from '@/lib/constants/homepage'
 
 export default function FeaturesSection() {
   return (

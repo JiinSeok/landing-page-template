@@ -2,7 +2,7 @@
 //   buttonColor,
 //   buttonStyle,
 // } from '@/components/ui/Button'
-import { ComponentProps } from '@/lib/types/types'
+import { ComponentProps } from '@/lib/types'
 import { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react'
 import {
   FieldErrors,

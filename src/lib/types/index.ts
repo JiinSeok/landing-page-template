@@ -532,3 +532,132 @@ export interface CustomMessage {
   title?: string
   message?: string
 }
+
+export interface MenuItem {
+  id: string
+  name: string
+  icon: ReactNode
+  path: string
+}
+
+export interface BaseDashboardLayoutProps extends LayoutProps {
+  menuItems: MenuItem[]
+  title?: string
+  logoPath?: string
+  logoAlt?: string
+}
+
+export interface MarkdownRendererProps {
+  content: string
+  className?: string
+}
+
+// ==========================================
+// SliderKit Types
+// ==========================================
+
+export interface DemoShowcaseContextType {
+  currentIndex: number
+  setCurrentIndex: (index: number | ((prev: number) => number)) => void
+  itemsCount: number
+  setItemsCount: (count: number) => void
+  goToSlide: (index: number) => void
+  sliderRef: React.RefObject<HTMLDivElement | null>
+}
+
+export interface DemoShowcaseProps {
+  children: ReactNode
+  className?: string
+  autoSlideInterval?: number
+}
+
+export interface SliderKitHeaderProps {
+  title: string
+  description?: string
+  className?: string
+  id?: string
+}
+
+export interface SliderProps {
+  children: ReactNode
+  className?: string
+}
+
+export interface SliderItemProps {
+  children: ReactNode
+  className?: string
+  href?: string
+  title?: string
+}
+
+export interface SliderKitImageProps {
+  src: string
+  alt: string
+  className?: string
+  sizes?: string
+}
+
+export interface VideoProps {
+  src: string
+  className?: string
+  title?: string
+  ariaLabel?: string
+  poster?: string
+}
+
+export interface IndicatorsProps {
+  className?: string
+  labelledBy?: string
+  role?: string
+  'aria-label'?: string
+}
+
+export interface NavigationButtonsProps {
+  className?: string
+  'aria-label'?: string
+}
+
+export interface SliderItemSkeletonProps {
+  className?: string
+}
+
+// ==========================================
+// StepperKit Types
+// ==========================================
+
+export interface StepperContextType {
+  currentStep: number
+  totalSteps: number
+  goToStep: (step: number) => void
+  nextStep: () => void
+  prevStep: () => void
+  isFirstStep: boolean
+  isLastStep: boolean
+}
+
+export interface StepperProps {
+  children: React.ReactNode
+  initialStep?: number
+  className?: string
+}
+
+export interface StepProps {
+  children: React.ReactNode
+  title: string
+  description?: string
+  className?: string
+}
+
+export interface StepContentProps {
+  children: React.ReactNode
+  step: number
+  className?: string
+}
+
+export interface StepNavigationProps {
+  className?: string
+  nextLabel?: string
+  prevLabel?: string
+  finishLabel?: string
+  onFinish?: () => void
+}

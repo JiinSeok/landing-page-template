@@ -18,7 +18,7 @@ import {
   LegendProps,
   TextareaProps,
 } from '@/lib/types/formTypes'
-import { ComponentProps } from '@/lib/types/types'
+import { ComponentProps } from '@/lib/types'
 import { cn } from '@/lib/utils/classnames'
 import { createContext, useContext, useEffect, useState } from 'react'
 import {

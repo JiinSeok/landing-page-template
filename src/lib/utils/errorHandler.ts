@@ -1,6 +1,6 @@
 import { DEFAULT_ERROR_MESSAGE } from '@/lib/constants/messages'
 import { HttpStatus, HttpStatusType } from '@/lib/types/responseTypes'
-import { CustomMessage } from '@/lib/types/types'
+import { CustomMessage } from '@/lib/types'
 import { AxiosError } from 'axios'
 import { toast } from 'sonner'
 

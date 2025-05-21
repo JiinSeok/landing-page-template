@@ -1,30 +1,91 @@
 'use client'
 
+import {
+  DemoShowcaseContextType,
+  DemoShowcaseProps,
+  IndicatorsProps,
+  NavigationButtonsProps,
+  SliderItemProps,
+  SliderItemSkeletonProps,
+  SliderKitHeaderProps,
+  SliderKitImageProps,
+  SliderProps,
+  VideoProps,
+} from '@/lib/types'
 import { cn } from '@/lib/utils/classnames'
 /**
  * DemoShowcase 컴포넌트
  *
  * 앱의 데모 영상이나 애니메이션 이미지를 롤링 배너 형태로 보여주는 컴포넌트입니다.
  * Compound Component 패턴을 사용하여 구현되었습니다.
+ *
+ * ## 사용법
+ *
+ * DemoShowcase는 메인 컨테이너로 시작하여 Header, Slider, Indicators, NavigationButtons 등의
+ * 하위 컴포넌트를 조합하여 사용합니다. Slider 내부에는 SliderItem을 배치하고, 각 SliderItem 안에
+ * Image나 Video 컴포넌트를 넣어 콘텐츠를 표시합니다.
+ *
+ * ## 컴포넌트 구성
+ *
+ * 1. DemoShowcase: 메인 컨테이너 컴포넌트
+ *    - autoSlideInterval: 자동 슬라이드 간격 (ms, 기본값: 5000)
+ *    - className: 추가 스타일 클래스
+ *
+ * 2. DemoShowcase.Header: 슬라이더 상단 제목과 설명
+ *    - title: 슬라이더 제목 (필수)
+ *    - description: 슬라이더 설명 (선택)
+ *    - className: 추가 스타일 클래스
+ *    - id: 헤더 요소의 ID (기본값: 'demo-heading')
+ *
+ * 3. DemoShowcase.Slider: 슬라이드 컨테이너
+ *    - className: 추가 스타일 클래스
+ *
+ * 4. DemoShowcase.SliderItem: 개별 슬라이드 아이템
+ *    - className: 추가 스타일 클래스
+ *    - href: 클릭 시 이동할 링크 (선택)
+ *    - title: 슬라이드 제목 (선택)
+ *
+ * 5. DemoShowcase.Image: 이미지 컴포넌트
+ *    - src: 이미지 경로 (필수)
+ *    - alt: 이미지 대체 텍스트 (필수)
+ *    - className: 추가 스타일 클래스
+ *    - sizes: 반응형 이미지 크기 (기본값: '100vw')
+ *
+ * 6. DemoShowcase.Video: 비디오 컴포넌트
+ *    - src: 비디오 경로 (필수)
+ *    - className: 추가 스타일 클래스
+ *    - title: 비디오 제목 (선택)
+ *    - ariaLabel: 접근성 라벨 (선택)
+ *    - poster: 비디오 썸네일 이미지 (선택)
+ *
+ * 7. DemoShowcase.Indicators: 하단 페이지 인디케이터
+ *    - className: 추가 스타일 클래스
+ *    - labelledBy: aria-labelledby 속성 (선택)
+ *    - role: ARIA 역할 (기본값: 'tablist')
+ *    - aria-label: 접근성 라벨 (기본값: '슬라이드 페이지네이션')
+ *
+ * 8. DemoShowcase.NavigationButtons: 이전/다음 버튼
+ *    - className: 추가 스타일 클래스
+ *    - aria-label: 접근성 라벨 (기본값: '슬라이더 탐색')
+ *
+ * 9. DemoShowcase.SliderItemSkeleton: 로딩 중 표시용 스켈레톤
+ *    - className: 추가 스타일 클래스
+ *
+ * ## 특징
+ *
+ * - 반응형 디자인: 모바일부터 데스크탑까지 다양한 화면 크기에 대응
+ * - 접근성: ARIA 속성 및 키보드 탐색 지원
+ * - 자동 슬라이드: 설정된 시간 간격으로 자동 슬라이드 기능
+ * - 최적화된 이미지/비디오: 다양한 해상도 지원 및 지연 로딩
+ * - 중앙 아이템 강조: 현재 보이는 중앙 아이템을 시각적으로 강조
  */
 import React, {
   createContext,
-  ReactNode,
   useContext,
   useEffect,
   useRef,
   useState,
 } from 'react'
-
-// DemoShowcase 컨텍스트 타입 정의
-interface DemoShowcaseContextType {
-  currentIndex: number
-  setCurrentIndex: (index: number | ((prev: number) => number)) => void
-  itemsCount: number
-  setItemsCount: (count: number) => void
-  goToSlide: (index: number) => void
-  sliderRef: React.RefObject<HTMLDivElement | null>
-}
 
 // DemoShowcase 컨텍스트 생성
 const DemoShowcaseContext = createContext<DemoShowcaseContextType | undefined>(
@@ -38,13 +99,6 @@ const useDemoShowcase = () => {
     throw new Error('DemoShowcase 컴포넌트 내부에서만 사용할 수 있습니다')
   }
   return context
-}
-
-// 메인 DemoShowcase 컴포넌트 타입 정의
-interface DemoShowcaseProps {
-  children: ReactNode
-  className?: string
-  autoSlideInterval?: number
 }
 
 // 메인 DemoShowcase 컴포넌트
@@ -106,19 +160,13 @@ export default function DemoShowcase({
 }
 
 // Header 컴포넌트
-interface HeaderProps {
-  title: string
-  description?: string
-  className?: string
-  id?: string
-}
 
 function Header({
   title,
   description,
   className,
   id = 'demo-heading',
-}: HeaderProps) {
+}: SliderKitHeaderProps) {
   return (
     <div className={cn('text-center mb-16', className)}>
       <h2 id={id} className="text-3xl md:text-4xl font-bold mb-4">
@@ -134,10 +182,6 @@ function Header({
 }
 
 // SliderKit 컴포넌트
-interface SliderProps {
-  children: ReactNode
-  className?: string
-}
 
 function SliderKit({ children, className }: SliderProps) {
   const { sliderRef } = useDemoShowcase()
@@ -199,12 +243,6 @@ function SliderKit({ children, className }: SliderProps) {
 }
 
 // SliderItem 컴포넌트
-interface SliderItemProps {
-  children: ReactNode
-  className?: string
-  href?: string
-  title?: string
-}
 
 function SliderItem({ children, className, href, title }: SliderItemProps) {
   const hoverClass = href ? 'hover:scale-[1.02]' : ''
@@ -260,14 +298,12 @@ function SliderItem({ children, className, href, title }: SliderItemProps) {
     }
   }, [currentIndex, isCenter])
 
-  // 명시적인 너비와 높이 (9:16 비율)
-  // const width = 900
-  const height = 1600
+  // 명시적인 너비와 높이 (9:19 비율 - SVG와 일치)
 
   const content = (
     <div
       className={cn(
-        'relative aspect-[9/16] bg-card rounded-2xl overflow-hidden shadow-xl transform transition-transform duration-300',
+        'relative aspect-[9/19] bg-card rounded-[32px] overflow-hidden shadow-xl transform transition-transform duration-300',
         'border border-gray-100 dark:border-gray-800',
         'phone-mockup', // Custom class for phone-like appearance
         hoverClass,
@@ -275,7 +311,7 @@ function SliderItem({ children, className, href, title }: SliderItemProps) {
           'after:absolute after:inset-0 after:bg-black/20 after:z-10',
       )}
       style={{
-        minHeight: isLoaded ? 'auto' : `${height / 4}px`, // 로드 전 최소 높이 설정
+        minHeight: isLoaded ? 'auto' : `${500}px`, // 로드 전 최소 높이 설정
       }}
       role="figure"
       aria-label={title || '데모 이미지'}
@@ -312,22 +348,35 @@ function SliderItem({ children, className, href, title }: SliderItemProps) {
 }
 
 // Image 컴포넌트
-interface ImageProps {
-  src: string
-  alt: string
-  className?: string
-  sizes?: string
-}
 
-function Image({ src, alt, className, sizes = '100vw' }: ImageProps) {
+function Image({ src, alt, className, sizes = '100vw' }: SliderKitImageProps) {
   // 이미지 경로에서 확장자 추출
   const extension = src.split('.').pop() || 'png'
   // 확장자를 제외한 기본 경로
   const basePath = src.substring(0, src.lastIndexOf('.'))
 
-  // 이미지 비율 유지를 위한 기본 너비와 높이 (9:16 비율)
-  const width = 900
-  const height = 1600
+  // 이미지 비율 유지를 위한 기본 너비와 높이 (9:19 비율 - SVG와 일치)
+  const width = 450
+  const height = 920
+
+  if (extension === 'svg') {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        className={cn('w-full object-contain', className)}
+        loading="lazy"
+        decoding="async"
+        style={{
+          objectPosition: 'center',
+          maxHeight: '66.67vh', // 2/3 of viewport height
+          margin: '0 auto', // Center horizontally
+        }}
+      />
+    )
+  }
 
   return (
     <picture>
@@ -344,6 +393,7 @@ function Image({ src, alt, className, sizes = '100vw' }: ImageProps) {
         type={`image/${extension === 'jpg' ? 'jpeg' : extension}`}
       />
       {/* 대체 이미지 - 명시적 width와 height 속성 추가 */}
+
       <img
         src={src}
         alt={alt}
@@ -358,18 +408,11 @@ function Image({ src, alt, className, sizes = '100vw' }: ImageProps) {
 }
 
 // Video 컴포넌트
-interface VideoProps {
-  src: string
-  className?: string
-  title?: string
-  ariaLabel?: string
-  poster?: string
-}
 
 function Video({ src, className, title, ariaLabel, poster }: VideoProps) {
-  // 비디오 비율 유지를 위한 기본 너비와 높이 (9:16 비율)
-  const width = 900
-  const height = 1600
+  // 비디오 비율 유지를 위한 기본 너비와 높이 (9:19 비율 - SVG와 일치)
+  const width = 450
+  const height = 920
 
   return (
     <div className="video-container relative w-full h-full">
@@ -402,12 +445,6 @@ function Video({ src, className, title, ariaLabel, poster }: VideoProps) {
 }
 
 // Indicators 컴포넌트
-interface IndicatorsProps {
-  className?: string
-  labelledBy?: string
-  role?: string
-  'aria-label'?: string
-}
 
 function Indicators({
   className,
@@ -450,10 +487,6 @@ function Indicators({
 }
 
 // NavigationButtons 컴포넌트
-interface NavigationButtonsProps {
-  className?: string
-  'aria-label'?: string
-}
 
 function NavigationButtons({
   className,
@@ -527,9 +560,6 @@ function NavigationButtons({
 }
 
 // SliderItemSkeleton 컴포넌트
-interface SliderItemSkeletonProps {
-  className?: string
-}
 
 function SliderItemSkeleton({ className }: SliderItemSkeletonProps) {
   // 명시적인 너비와 높이 (9:16 비율) - SliderItem과 동일하게 유지
@@ -546,7 +576,7 @@ function SliderItemSkeleton({ className }: SliderItemSkeletonProps) {
     >
       <div
         className={cn(
-          'relative aspect-[9/16] bg-secondary/70 animate-pulse rounded-2xl overflow-hidden shadow-xl',
+          'relative aspect-[9/19] bg-secondary/70 animate-pulse rounded-[32px] overflow-hidden shadow-xl',
           'border border-gray-100 dark:border-gray-800',
           'phone-mockup', // Custom class for phone-like appearance
         )}

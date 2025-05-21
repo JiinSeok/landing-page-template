@@ -2,43 +2,13 @@
 
 import { cn } from '@/lib/utils/classnames'
 import React, { createContext, useContext, useState } from 'react'
-
-interface StepperContextType {
-  currentStep: number
-  totalSteps: number
-  goToStep: (step: number) => void
-  nextStep: () => void
-  prevStep: () => void
-  isFirstStep: boolean
-  isLastStep: boolean
-}
-
-interface StepperProps {
-  children: React.ReactNode
-  initialStep?: number
-  className?: string
-}
-
-interface StepProps {
-  children: React.ReactNode
-  title: string
-  description?: string
-  className?: string
-}
-
-interface StepContentProps {
-  children: React.ReactNode
-  step: number
-  className?: string
-}
-
-interface StepNavigationProps {
-  className?: string
-  nextLabel?: string
-  prevLabel?: string
-  finishLabel?: string
-  onFinish?: () => void
-}
+import {
+  StepContentProps,
+  StepNavigationProps,
+  StepperContextType,
+  StepperProps,
+  StepProps,
+} from '@/lib/types'
 
 // Context
 const StepperContext = createContext<StepperContextType | undefined>(undefined)

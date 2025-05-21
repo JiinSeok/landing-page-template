@@ -9,6 +9,7 @@ import AppDownloadButton from '@/components/ui/Button/specialized/AppDownloadBut
 import { Container } from '@/components/ui/containers/ContainerKit'
 import ContactDialog from '@/components/ui/containers/Modal/ContactDialog'
 import koMessages from '@/lib/constants/locales/ko.json'
+import { CTA_TEXT } from '@/lib/constants/homepage'
 import { useModal } from '@/lib/hooks/useModal'
 import { Link } from '@/navigation'
 import React, { JSX } from 'react'
@@ -35,10 +36,10 @@ export default function CTASection(): JSX.Element {
         <Button
           size="lg"
           variant="outline"
-          className="bg-primary text-primary-foreground hover:bg-primary/90"
+          className="bg-primary text-primary-foreground hover:bg-primary/10"
           onClick={() => openModal('contactDialog')}
         >
-          문의하기
+          {CTA_TEXT.CONTACT}
         </Button>
         <Link href={'#demo-heading'}>
           <Button
@@ -47,7 +48,7 @@ export default function CTASection(): JSX.Element {
             className="border-primary text-primary hover:bg-primary/10 text-lg px-6 py-4 rounded-md"
             aria-label={koMessages.HomePage.sections.hero['cta-demo']}
           >
-            미리보기
+            {CTA_TEXT.PREVIEW}
           </Button>
         </Link>
       </div>
